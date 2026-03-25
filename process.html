@@ -1,0 +1,1968 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Child Lens Stories | Del informe al cuento</title>
+    <meta
+      name="description"
+      content="Child Lens Stories transforma informes y situaciones médicas en cuentos claros, diccionarios de palabras y guía para acompañar mejor la conversación en casa."
+    />
+    <meta property="og:title" content="Child Lens Stories" />
+    <meta
+      property="og:description"
+      content="Del informe al cuento: una forma más clara y más humana de explicar situaciones médicas en familia."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/social/stories-og-1200x630.png" />
+    <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
+    <style>
+      :root {
+        --cream: #fff8f0;
+        --surface: #ffffff;
+        --surface-soft: #f5f0eb;
+        --charcoal: #2d3436;
+        --neutral-500: #968779;
+        --neutral-600: #756558;
+        --neutral-700: #564a3f;
+        --border: #1a1a1a;
+        --accent: #a29bfe;
+        --accent-coral: #e46a35;
+        --neo-yellow: #ffdc58;
+        --neo-mint: #a8e6cf;
+        --neo-cyan: #81ecec;
+        --neo-orange: #fdba74;
+        --neo-purple: #c4b5fd;
+        --neo-pink: #ff6b6b;
+        --shadow-sm: 4px 4px 0 0 rgba(0, 0, 0, 0.95);
+        --shadow-md: 8px 8px 0 0 rgba(0, 0, 0, 0.95);
+        --shadow-lg: 10px 12px 0 0 rgba(0, 0, 0, 0.95);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 18px;
+        --radius-pill: 999px;
+        --container: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(129, 236, 236, 0.28), transparent 28%),
+          radial-gradient(circle at 82% 18%, rgba(196, 181, 253, 0.28), transparent 22%),
+          radial-gradient(circle at 82% 75%, rgba(255, 220, 88, 0.2), transparent 18%),
+          var(--cream);
+        color: var(--charcoal);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.55), transparent 22%),
+          radial-gradient(circle at 86% 28%, rgba(255, 255, 255, 0.36), transparent 18%);
+        z-index: -1;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        inset: 0 auto auto 0;
+        z-index: 120;
+        width: 100%;
+        height: 5px;
+        pointer-events: none;
+      }
+
+      .scroll-progress__bar {
+        width: var(--scroll-progress, 0%);
+        height: 100%;
+        background: linear-gradient(90deg, var(--neo-yellow) 0%, var(--neo-orange) 44%, var(--neo-purple) 100%);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.9);
+        transition: width 90ms linear;
+      }
+
+      .container {
+        width: min(calc(100% - 32px), var(--container));
+        margin: 0 auto;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-pill);
+        padding: 10px 16px;
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 0 28px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-pill);
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1;
+        box-shadow: var(--shadow-md);
+        transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-primary {
+        background: var(--neo-yellow);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        padding: 18px 0;
+        background: rgba(255, 248, 240, 0.9);
+        backdrop-filter: blur(10px);
+      }
+
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .site-logo {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 12px;
+      }
+
+      .site-logo__main img {
+        display: block;
+        width: auto;
+        height: 48px;
+      }
+
+      .site-logo__sub {
+        position: absolute;
+        left: 74px;
+        bottom: 0;
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 248, 240, 0.82);
+        backdrop-filter: blur(8px);
+      }
+
+      .site-logo__sub img {
+        display: block;
+        width: auto;
+        height: 13px;
+        opacity: 0.92;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .store-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 64px;
+        padding: 12px 18px;
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: var(--shadow-md);
+        transition: transform 150ms ease, box-shadow 150ms ease;
+      }
+
+      .store-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .store-btn__icon {
+        width: 42px;
+        height: 42px;
+        border: 2px solid var(--border);
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--neo-yellow);
+        box-shadow: var(--shadow-sm);
+        font-size: 20px;
+        flex: 0 0 auto;
+      }
+
+      .store-btn__copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        text-align: left;
+      }
+
+      .store-btn__eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--neutral-600);
+      }
+
+      .store-btn__title {
+        font-size: 17px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .hero {
+        padding: 28px 0 44px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      .hero-copy {
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+
+      .hero-copy h1 {
+        margin: 14px 0 18px;
+        max-width: 8.2ch;
+        font-size: clamp(42px, 5.8vw, 76px);
+        line-height: 0.92;
+        letter-spacing: -0.06em;
+      }
+
+      .hero-copy .accent-word {
+        color: var(--accent-coral);
+      }
+
+      .hero-copy p {
+        margin: 0;
+        max-width: 36ch;
+        color: var(--neutral-700);
+        font-size: clamp(16px, 1.55vw, 18px);
+        line-height: 1.48;
+      }
+
+      .download-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .hero-stack {
+        position: relative;
+        min-height: 430px;
+      }
+
+      .stack-card {
+        position: absolute;
+        left: 0;
+        right: 0;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-xl);
+        background: var(--surface);
+        box-shadow: var(--shadow-md);
+        padding: 22px;
+        overflow: hidden;
+      }
+
+      .stack-card::after {
+        content: "";
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 86px;
+        height: 86px;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.45);
+      }
+
+      .stack-card--one {
+        top: 0;
+        transform: rotate(-2deg);
+        background: linear-gradient(180deg, #fff0ae 0%, var(--neo-yellow) 100%);
+        animation: float-one 6s ease-in-out infinite;
+      }
+
+      .stack-card--two {
+        top: 108px;
+        left: 26px;
+        right: -26px;
+        transform: rotate(1.8deg);
+        background: linear-gradient(180deg, #ffc98d 0%, var(--neo-orange) 100%);
+        animation: float-two 6.5s ease-in-out infinite;
+      }
+
+      .stack-card--three {
+        top: 216px;
+        left: 52px;
+        right: -52px;
+        transform: rotate(-1deg);
+        background: linear-gradient(180deg, #dbd0ff 0%, var(--neo-purple) 100%);
+        animation: float-three 7s ease-in-out infinite;
+      }
+
+      .story-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .avatar-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .avatar-box {
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--border);
+        border-radius: 14px;
+        background: var(--neo-mint);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .stack-card h3 {
+        position: relative;
+        z-index: 1;
+        margin: 16px 0 0;
+        max-width: 7.4ch;
+        font-size: clamp(24px, 3vw, 38px);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      .mini-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+        margin-top: 20px;
+        padding: 12px 16px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-pill);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .phone-frame {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        width: 180px;
+        padding: 12px;
+        border: 2px solid var(--border);
+        border-radius: 34px;
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: var(--shadow-md);
+        transform: rotate(5deg);
+        backdrop-filter: blur(8px);
+        animation: phone-float 6.4s ease-in-out infinite;
+      }
+
+      .phone-notch {
+        width: 90px;
+        height: 16px;
+        margin: 0 auto 12px;
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        background: var(--charcoal);
+      }
+
+      .phone-screen {
+        padding: 14px;
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        background: linear-gradient(180deg, #fff9db 0%, #ffffff 100%);
+      }
+
+      .phone-screen__logo {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 18px;
+      }
+
+      .phone-store-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .phone-pill {
+        padding: 11px 12px;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .section-anchor {
+        scroll-margin-top: 110px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .section h2 {
+        margin: 0 0 14px;
+        font-size: clamp(32px, 4vw, 56px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .section-intro {
+        max-width: 44ch;
+        margin-bottom: 20px;
+        color: var(--neutral-700);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+
+      .download-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .feature-card,
+      .split-card,
+      .info-card,
+      .quote-card,
+      .situation-showcase,
+      .pricing-card,
+      .cta-band,
+      .step-item {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-md);
+        transition: transform 220ms ease, box-shadow 220ms ease;
+        transform: translateY(var(--parallax-y, 0px));
+      }
+
+      .feature-card:hover,
+      .split-card:hover,
+      .info-card:hover,
+      .quote-card:hover,
+      .situation-showcase:hover,
+      .pricing-card:hover,
+      .cta-band:hover,
+      .step-item:hover {
+        transform: translateY(calc(var(--parallax-y, 0px) - 6px)) rotate(var(--hover-tilt, 0deg));
+        box-shadow: var(--shadow-lg);
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .quote-card {
+        position: relative;
+        padding: 28px;
+        background: linear-gradient(180deg, #fff2cb 0%, #fff8ef 100%);
+        overflow: hidden;
+      }
+
+      .quote-card::before {
+        content: "“";
+        position: absolute;
+        top: 18px;
+        right: 24px;
+        font-size: 90px;
+        line-height: 1;
+        color: rgba(0, 0, 0, 0.1);
+        font-weight: 900;
+      }
+
+      .quote-card__kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-pill);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .quote-card h3 {
+        margin: 20px 0 12px;
+        max-width: 9ch;
+        font-size: clamp(36px, 4vw, 54px);
+        line-height: 0.92;
+        letter-spacing: -0.05em;
+      }
+
+      .quote-card p {
+        max-width: 30ch;
+        margin: 0;
+        color: var(--neutral-700);
+        line-height: 1.7;
+      }
+
+      .feature-cluster {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .feature-cluster .feature-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .feature-card {
+        padding: 22px;
+        background: var(--surface);
+      }
+
+      .feature-card--yellow {
+        background: linear-gradient(180deg, #fff3b9 0%, #fff9e7 100%);
+        border-radius: 28px 28px 24px 24px;
+      }
+
+      .feature-card--mint {
+        background: linear-gradient(180deg, #ddfff1 0%, #f8fffc 100%);
+        border-radius: 24px 32px 24px 28px;
+      }
+
+      .feature-card--coral {
+        background: linear-gradient(180deg, #ffd9d0 0%, #fff7f5 100%);
+        border-radius: 30px 24px 26px 30px;
+      }
+
+      .feature-card__icon {
+        width: 52px;
+        height: 52px;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+        font-size: 22px;
+      }
+
+      .feature-card h3,
+      .split-card h3,
+      .info-card h3 {
+        margin: 18px 0 8px;
+        font-size: 28px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .feature-card p,
+      .split-card p,
+      .info-card p,
+      .eyebrow-copy p,
+      .pricing-card p {
+        margin: 0;
+        color: var(--neutral-700);
+        line-height: 1.7;
+      }
+
+      .situation-showcase {
+        padding: 24px;
+        background: linear-gradient(180deg, #eefdf8 0%, #ffffff 100%);
+      }
+
+      .situation-groups {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .situation-group {
+        padding: 18px;
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .situation-group:nth-child(1) {
+        background: linear-gradient(180deg, #ffffff 0%, #f8fffc 100%);
+      }
+
+      .situation-group:nth-child(2) {
+        background: linear-gradient(180deg, #fffaf4 0%, #fff1e0 100%);
+      }
+
+      .situation-group:nth-child(3) {
+        background: linear-gradient(180deg, #fff9f7 0%, #ffe5df 100%);
+      }
+
+      .situation-group:nth-child(4) {
+        background: linear-gradient(180deg, #fbf8ff 0%, #eee6ff 100%);
+      }
+
+      .situation-group:nth-child(5) {
+        background: linear-gradient(180deg, #f5fffb 0%, #ddfff1 100%);
+      }
+
+      .situation-group__head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .situation-group__title {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .situation-group__copy {
+        margin: 0;
+        color: var(--neutral-600);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .situation-tag-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .situation-tag {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.2;
+        transition: transform 220ms ease, box-shadow 220ms ease;
+      }
+
+      .situation-tag:hover {
+        transform: translateY(-3px) rotate(var(--hover-tilt, 0deg));
+        box-shadow: var(--shadow-md);
+      }
+
+      .situation-tag__icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 auto;
+        border: 2px solid var(--border);
+        border-radius: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+        font-size: 16px;
+      }
+
+      .situation-board {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .situation-mini {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        padding: 16px 10px 14px;
+        border: 2px solid var(--border);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.15;
+        transition: transform 220ms ease, box-shadow 220ms ease;
+        transform: translateY(var(--parallax-y, 0px));
+      }
+
+      .situation-mini:hover {
+        transform: translateY(calc(var(--parallax-y, 0px) - 5px)) rotate(var(--hover-tilt, 0deg));
+        box-shadow: var(--shadow-lg);
+      }
+
+      .situation-mini__icon {
+        width: 48px;
+        height: 48px;
+        border: 2px solid var(--border);
+        border-radius: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+        font-size: 20px;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.28fr);
+        gap: 20px;
+        align-items: start;
+      }
+
+      .eyebrow-copy {
+        padding: 24px 24px 26px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-xl);
+        background: linear-gradient(180deg, #d8ffff 0%, #bff2f3 100%);
+        box-shadow: var(--shadow-md);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .step-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .profile-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .profile-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: var(--shadow-sm);
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .process-note {
+        margin-top: 16px;
+        color: var(--neutral-600);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .step-item {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 18px;
+        align-items: start;
+        padding: 18px 20px;
+        background: var(--surface);
+      }
+
+      .step-item--yellow {
+        background: linear-gradient(180deg, #fffdf4 0%, #fff6cf 100%);
+      }
+
+      .step-item--orange {
+        background: linear-gradient(180deg, #fff8f2 0%, #ffe1c5 100%);
+      }
+
+      .step-item--purple {
+        background: linear-gradient(180deg, #faf7ff 0%, #e7dcff 100%);
+      }
+
+      .step-num {
+        width: 54px;
+        height: 54px;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--neo-yellow);
+        font-size: 20px;
+        font-weight: 900;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .step-item h3 {
+        margin: 0 0 8px;
+        font-size: clamp(20px, 2.2vw, 28px);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+      }
+
+      .step-item p {
+        max-width: 52ch;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .split-card {
+        padding: 26px;
+      }
+
+      .split-card--mint {
+        background: linear-gradient(180deg, #d8fff0 0%, var(--neo-mint) 100%);
+      }
+
+      .split-card--purple {
+        background: linear-gradient(180deg, #ede9ff 0%, var(--neo-purple) 100%);
+      }
+
+      .info-card {
+        padding: 24px;
+        background: var(--surface);
+      }
+
+      .bullet-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .bullet {
+        display: flex;
+        align-items: start;
+        gap: 12px;
+      }
+
+      .bullet-mark {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 auto;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        background: var(--neo-yellow);
+        box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.95);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .pricing-header {
+        display: grid;
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 20px;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .pricing-card {
+        position: relative;
+        padding: 28px;
+        background: var(--surface);
+      }
+
+      .pricing-card--free {
+        background: linear-gradient(180deg, #ffffff 0%, #f8f2ec 100%);
+      }
+
+      .pricing-card--premium {
+        background: linear-gradient(180deg, #e6fff3 0%, #c4f4df 100%);
+      }
+
+      .pricing-badge {
+        position: absolute;
+        top: -16px;
+        right: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-pill);
+        background: var(--neo-yellow);
+        box-shadow: var(--shadow-sm);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .pricing-card h3 {
+        margin: 0;
+        font-size: clamp(36px, 4vw, 52px);
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+      }
+
+      .pricing-subtitle {
+        margin-top: 8px;
+        max-width: 30ch;
+        color: var(--neutral-700);
+        font-size: 16px;
+        line-height: 1.45;
+      }
+
+      .pricing-price {
+        display: inline-flex;
+        align-items: end;
+        gap: 8px;
+        margin: 18px 0 4px;
+      }
+
+      .pricing-price strong {
+        font-size: clamp(44px, 5vw, 66px);
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+      }
+
+      .pricing-price span {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--neutral-700);
+      }
+
+      .pricing-note {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--neutral-600);
+      }
+
+      .pricing-list {
+        display: grid;
+        gap: 12px;
+        margin: 22px 0 0;
+      }
+
+      .pricing-row {
+        display: flex;
+        align-items: start;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 2px solid var(--border);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pricing-row__mark {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 auto;
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.95);
+      }
+
+      .pricing-row__mark--free {
+        background: var(--surface-soft);
+      }
+
+      .pricing-row__mark--premium {
+        background: var(--neo-yellow);
+      }
+
+      .pricing-row strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 15px;
+      }
+
+      .pricing-row span {
+        display: block;
+        color: var(--neutral-700);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .term-examples {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .term-pair {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 2px solid var(--border);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .term-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 82px;
+        padding: 10px 14px;
+        border: 2px solid var(--border);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #fff2cb 0%, #ffe06f 100%);
+        box-shadow: var(--shadow-sm);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+      }
+
+      .term-arrow {
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--neutral-500);
+      }
+
+      .term-pair strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 15px;
+      }
+
+      .term-pair span {
+        display: block;
+        color: var(--neutral-700);
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .report-note {
+        margin-top: 16px;
+        color: var(--neutral-600);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .report-transform {
+        display: grid;
+        gap: 12px;
+        margin: 18px 0 0;
+      }
+
+      .report-transform__row {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) auto minmax(0, 1.05fr);
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .report-transform__box {
+        padding: 14px 16px;
+        border: 2px solid var(--border);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.84);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .report-transform__box strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+
+      .report-transform__box span {
+        display: block;
+        color: var(--neutral-700);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .report-transform__box--source {
+        background: linear-gradient(180deg, #fff7da 0%, #fffdf5 100%);
+      }
+
+      .report-transform__box--story {
+        background: linear-gradient(180deg, #ddfff1 0%, #ffffff 100%);
+      }
+
+      .report-transform__arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--neutral-500);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .cta-band {
+        padding: 30px;
+        background: linear-gradient(180deg, #d8fff0 0%, var(--neo-mint) 100%);
+        text-align: center;
+      }
+
+      .cta-band p {
+        max-width: 52ch;
+        margin: 12px auto 0;
+        color: var(--neutral-700);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .floating-download {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 60;
+        display: none;
+        gap: 10px;
+        padding: 12px;
+        border: 2px solid var(--border);
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: var(--shadow-md);
+        backdrop-filter: blur(10px);
+      }
+
+      .floating-download__copy {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .floating-download__copy strong {
+        display: block;
+        font-size: 14px;
+        line-height: 1.1;
+      }
+
+      .floating-download__copy span {
+        display: block;
+        margin-top: 3px;
+        font-size: 12px;
+        color: var(--neutral-600);
+      }
+
+      .footer {
+        padding: 34px 0 50px;
+      }
+
+      .footer__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 2px dashed var(--border);
+      }
+
+      .footer small {
+        color: var(--neutral-600);
+        font-size: 14px;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 520ms ease, transform 520ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .quote-card { --hover-tilt: -0.5deg; }
+      .feature-card:nth-child(1) { --hover-tilt: -1deg; }
+      .feature-card:nth-child(2) { --hover-tilt: 1deg; }
+      .feature-card:nth-child(3) { --hover-tilt: -0.6deg; }
+      .step-item:nth-child(2) { --hover-tilt: 0.8deg; }
+      .split-card--mint { --hover-tilt: -0.6deg; }
+      .split-card--purple { --hover-tilt: 0.6deg; }
+      .pricing-card--free { --hover-tilt: -0.4deg; }
+      .pricing-card--premium { --hover-tilt: 0.5deg; }
+      .situation-mini:nth-child(1) { --hover-tilt: -1deg; }
+      .situation-mini:nth-child(2) { --hover-tilt: 0.8deg; }
+      .situation-mini:nth-child(3) { --hover-tilt: -0.6deg; }
+      .situation-mini:nth-child(4) { --hover-tilt: 0.9deg; }
+      .situation-mini:nth-child(5) { --hover-tilt: -0.8deg; }
+
+      @keyframes float-one {
+        0%, 100% { transform: rotate(-2deg) translateY(0); }
+        50% { transform: rotate(-1deg) translateY(-8px); }
+      }
+
+      @keyframes float-two {
+        0%, 100% { transform: rotate(1.8deg) translateY(0); }
+        50% { transform: rotate(2.4deg) translateY(-10px); }
+      }
+
+      @keyframes float-three {
+        0%, 100% { transform: rotate(-1deg) translateY(0); }
+        50% { transform: rotate(-0.2deg) translateY(-7px); }
+      }
+
+      @keyframes phone-float {
+        0%, 100% { transform: rotate(5deg) translateY(0); }
+        50% { transform: rotate(3.8deg) translateY(-10px); }
+      }
+
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .problem-grid,
+        .trust-grid,
+        .steps,
+        .grid-2,
+        .pricing-header,
+        .pricing-grid,
+        .download-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-stack {
+          min-height: 560px;
+        }
+
+        .phone-frame {
+          position: relative;
+          top: auto;
+          right: auto;
+          width: min(100%, 280px);
+          margin: 24px auto 0;
+          transform: rotate(0);
+        }
+
+        .situation-board {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .situation-tag-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .site-header__inner,
+        .footer__inner {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .site-logo {
+          padding-bottom: 10px;
+        }
+
+        .site-logo__sub {
+          left: 58px;
+        }
+
+        .site-nav {
+          width: 100%;
+          flex-direction: column;
+        }
+
+        .site-nav .btn,
+        .download-strip .store-btn {
+          width: 100%;
+        }
+
+        .hero {
+          padding: 18px 0 34px;
+        }
+
+        .hero-stack {
+          min-height: 420px;
+        }
+
+        .stack-card--two {
+          left: 14px;
+          right: -14px;
+        }
+
+        .stack-card--three {
+          left: 28px;
+          right: -28px;
+        }
+
+        .feature-cluster,
+        .situation-board {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .situation-tag-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .feature-cluster .feature-card:last-child {
+          grid-column: auto;
+        }
+
+        .section {
+          padding: 42px 0;
+        }
+
+        .download-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .term-pair {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .report-transform__row {
+          grid-template-columns: 1fr;
+        }
+
+        .report-transform__arrow {
+          display: none;
+        }
+
+        .term-arrow {
+          display: none;
+        }
+
+        .term-chip {
+          min-width: 0;
+          width: fit-content;
+        }
+
+        .cta-band {
+          padding: 24px 18px;
+        }
+
+        .floating-download {
+          display: flex;
+          align-items: center;
+        }
+
+        body {
+          padding-bottom: 92px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="#top" aria-label="Child Lens Stories">
+          <span class="site-logo__main">
+            <img src="./assets/stories-logo-full.svg" alt="Child Lens Stories" />
+          </span>
+          <span class="site-logo__sub" aria-label="The Child Lens">
+            <img src="./assets/thechildlens-wordmark.svg" alt="The Child Lens" />
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a class="btn btn-secondary" href="#como-funciona">Cómo funciona</a>
+          <a class="btn btn-secondary" href="#pricing">Planes</a>
+          <a class="btn btn-primary" href="#download-panel">Ver stores</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill">Para familias y conversaciones médicas</span>
+            <h1>Convierte <span class="accent-word">miedos</span> en cuentos.</h1>
+            <p>
+              Stories convierte pruebas, revisiones, diagnósticos e informes en cuentos claros para leer con tu hij@ y empezar la conversación con más calma.
+            </p>
+
+            <div class="download-strip">
+              <a class="store-btn" href="#download-panel">
+                <span class="store-btn__icon"></span>
+                <span class="store-btn__copy">
+                  <span class="store-btn__eyebrow">Descargar en</span>
+                  <span class="store-btn__title">App Store</span>
+                </span>
+              </a>
+              <a class="store-btn" href="#download-panel">
+                <span class="store-btn__icon">▶</span>
+                <span class="store-btn__copy">
+                  <span class="store-btn__eyebrow">Disponible en</span>
+                  <span class="store-btn__title">Google Play</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stack" aria-hidden="true">
+            <article class="stack-card stack-card--one">
+              <div class="story-meta">
+                <span class="avatar-chip">
+                  <span class="avatar-box">🌿</span>
+                  Para Inti
+                </span>
+              </div>
+              <h3>Inti y el Guardián de las Sonrisas</h3>
+              <span class="mini-cta">Abrir cuento →</span>
+            </article>
+
+            <article class="stack-card stack-card--two">
+              <div class="story-meta">
+                <span class="avatar-chip">
+                  <span class="avatar-box">🪐</span>
+                  Para Llívia
+                </span>
+              </div>
+              <h3>Llívia y la foto especial por dentro</h3>
+              <span class="mini-cta">Escuchar narración →</span>
+            </article>
+
+            <article class="stack-card stack-card--three">
+              <div class="story-meta">
+                <span class="avatar-chip">
+                  <span class="avatar-box">⭐</span>
+                  Para Noa
+                </span>
+              </div>
+              <h3>Noa y el mapa para el análisis de sangre</h3>
+              <span class="mini-cta">Ver qué hacer ahora →</span>
+            </article>
+
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <img class="phone-screen__logo" src="./assets/stories-logo-full.svg" alt="" />
+                <div class="phone-store-list">
+                  <div class="phone-pill">Descargar en App Store</div>
+                  <div class="phone-pill" style="background: var(--neo-mint)">Disponible en Google Play</div>
+                  <div class="phone-pill" style="background: var(--neo-purple)">Leer, escuchar y seguir hablando</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor" id="como-funciona">
+        <div class="container steps">
+          <aside class="eyebrow-copy reveal">
+            <div class="eyebrow">Cómo sería</div>
+            <h2 style="font-size: 34px; margin-bottom: 12px; line-height: 0.98; letter-spacing: -0.04em;">Un proceso para acompañar mejor, no para improvisar.</h2>
+            <p>La app no se queda en “crear un cuento”. Empieza por conocer a tu hij@, entiende la situación, traduce el lenguaje médico y te deja una forma más clara de acompañar.</p>
+          </aside>
+
+          <div class="step-list reveal">
+            <article class="step-item step-item--yellow" data-parallax-speed="0.025">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Crea un perfil por cada hij@</h3>
+                <p>Añade apodo, edad y gustos para que la historia conecte con lo que le interesa y con el vocabulario que sí puede entender ahora.</p>
+                <div class="profile-pills">
+                  <span class="profile-pill">🪐 Llívia · 5 años · cohetes</span>
+                  <span class="profile-pill">🌿 Inti · 7 años · animales</span>
+                  <span class="profile-pill">⭐ Noa · 9 años · mapas</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-item step-item--orange" data-parallax-speed="0.04">
+              <div class="step-num" style="background: var(--neo-orange)">2</div>
+              <div>
+                <h3>Comparte un informe o cuéntanos la situación</h3>
+                <p>Si tienes un informe, lo usamos como base. Si no, puedes elegir una situación médica y empezar desde ahí con un cuento igualmente adaptado.</p>
+                <p class="process-note">Sirve tanto para una vacuna como para una radiografía, una cirugía, un ingreso o una conversación más delicada al volver de consulta.</p>
+              </div>
+            </article>
+
+            <article class="step-item step-item--purple" data-parallax-speed="0.03">
+              <div class="step-num" style="background: var(--neo-purple)">3</div>
+              <div>
+                <h3>Accede al diccionario del cuento</h3>
+                <p>Las palabras médicas se traducen a conceptos del propio cuento, para que familia y niñ@ puedan seguir usando ese lenguaje después sin volver al tono del hospital.</p>
+                <div class="profile-pills">
+                  <span class="profile-pill">TAC → Nave espacial</span>
+                  <span class="profile-pill">Analgésico → Superpoder de fuerza máxima</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="step-item step-item--yellow" data-parallax-speed="0.025">
+              <div class="step-num" style="background: var(--neo-mint)">4</div>
+              <div>
+                <h3>Recibe orientación para acompañar la situación</h3>
+                <p>No solo lees el cuento. También te ayudamos con qué decir ahora, cuándo tiene más sentido explicarlo y cómo seguir la conversación si vuelve a preguntar más tarde.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container reveal">
+          <div class="grid-2">
+            <article class="info-card" style="background: linear-gradient(180deg, #fff3b9 0%, #fffaf0 100%);" data-parallax-speed="0.03">
+              <span class="pill">Del informe al cuento</span>
+              <h3>El mismo papel, pero llevado a casa de otra manera.</h3>
+              <div class="report-transform">
+                <div class="report-transform__row">
+                  <div class="report-transform__box report-transform__box--source">
+                    <strong>En el informe</strong>
+                    <span>TAC para descartar causas del dolor.</span>
+                  </div>
+                  <div class="report-transform__arrow">→</div>
+                  <div class="report-transform__box report-transform__box--story">
+                    <strong>En el cuento</strong>
+                    <span>La nave espacial que hace fotos por dentro para entender mejor el mapa del cuerpo.</span>
+                  </div>
+                </div>
+                <div class="report-transform__row">
+                  <div class="report-transform__box report-transform__box--source">
+                    <strong>En el informe</strong>
+                    <span>Analgésico si aparece dolor después de la prueba.</span>
+                  </div>
+                  <div class="report-transform__arrow">→</div>
+                  <div class="report-transform__box report-transform__box--story">
+                    <strong>En el cuento</strong>
+                    <span>El superpoder de fuerza máxima que ayuda al cuerpo a sentirse más tranquilo y fuerte.</span>
+                  </div>
+                </div>
+              </div>
+              <p class="report-note">No se trata de resumir un PDF. Se trata de darte una historia preparada para ese momento concreto y para ese niñ@ en particular.</p>
+            </article>
+
+            <article class="info-card" style="background: linear-gradient(180deg, #d8fff0 0%, #ffffff 100%);" data-parallax-speed="0.045">
+              <span class="pill">Si no tienes informe</span>
+              <h3>También puedes empezar desde la situación.</h3>
+              <p>Stories ya cubre muchas conversaciones reales para que no dependas siempre de traer un documento médico a la app.</p>
+              <div class="situation-tag-grid" style="margin-top: 18px;">
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: var(--neo-yellow)">💉</span><span>Vacuna</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: var(--neo-cyan)">🦷</span><span>Dentista</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: var(--neo-purple)">🩻</span><span>Radiografía</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #ffe1c5">🚑</span><span>Urgencias</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #f0ecff">🧲</span><span>Resonancia</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #ddfff1">🏥</span><span>Ingreso</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #fff2cb">💊</span><span>Tomar medicamento</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #ffe1c5">👶</span><span>Nuevo hermanito</span></div>
+              </div>
+              <p class="process-note">Puedes empezar rápido y pasar a Premium cuando necesites usar un informe real o un lenguaje todavía más afinado al caso.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container trust-grid reveal">
+          <article class="info-card" data-parallax-speed="0.025">
+            <span class="pill">Qué recibe la familia</span>
+            <h3>Más que un cuento bonito.</h3>
+            <div class="pricing-list">
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                <div>
+                  <strong>Historia adaptada a su edad y gustos</strong>
+                  <span>Para que no suene genérica ni demasiado grande para el momento.</span>
+                </div>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                <div>
+                  <strong>Diccionario del propio cuento</strong>
+                  <span>Para seguir nombrando esa situación con palabras más cercanas y menos duras.</span>
+                </div>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                <div>
+                  <strong>Qué decir y cómo seguir después</strong>
+                  <span>Una idea clave, frases concretas y un siguiente paso para no cortar la conversación al cerrar la historia.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="info-card" style="background: var(--surface-soft)" data-parallax-speed="0.04">
+            <span class="pill">Cómo acompaña</span>
+            <h3>Consejos pensados para el momento real.</h3>
+            <div class="pricing-list">
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--free">•</span>
+                <div>
+                  <strong>Cuándo tiene más sentido contarlo</strong>
+                  <span>Antes de la cita, al volver a casa o en un momento de calma, no solo cuando ya no queda tiempo.</span>
+                </div>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--free">•</span>
+                <div>
+                  <strong>Cómo empezar la conversación</strong>
+                  <span>Con una idea simple y unas primeras palabras que no suenen a discurso médico.</span>
+                </div>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--free">•</span>
+                <div>
+                  <strong>Qué hacer si vuelve a preguntar</strong>
+                  <span>Retomar el cuento, usar el diccionario común y seguir desde un siguiente paso pequeño.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-anchor" id="pricing">
+        <div class="container reveal">
+          <div class="pricing-header">
+            <div>
+              <span class="pill">Planes</span>
+              <h2 style="margin-top: 18px;">Empieza gratis. Pasa a Premium cuando el caso necesita más contexto.</h2>
+            </div>
+            <p class="section-intro" style="margin-bottom: 0;">
+              Gratis cubre conversaciones puntuales. Premium entra en juego cuando vuelves de consulta con un informe, más dudas y menos ganas de improvisar.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="pricing-card pricing-card--free" data-parallax-speed="0.03">
+              <h3>Gratis</h3>
+              <p class="pricing-subtitle">
+                Perfecto para empezar con situaciones frecuentes y tener una historia clara antes de una conversación puntual.
+              </p>
+
+              <div class="pricing-list">
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--free">•</span>
+                  <div>
+                    <strong>3 cuentos a la semana</strong>
+                    <span>Para citas, pruebas o revisiones concretas.</span>
+                  </div>
+                </div>
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--free">•</span>
+                  <div>
+                    <strong>Cuento corto</strong>
+                    <span>Directo, amable y fácil de leer cuando necesitas empezar sin dar demasiadas vueltas.</span>
+                  </div>
+                </div>
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--free">•</span>
+                  <div>
+                    <strong>Glosario y siguiente paso</strong>
+                    <span>Para que la conversación no se corte al terminar el cuento.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-actions" style="margin-top: 22px;">
+                <a class="btn btn-secondary" href="#download-panel">Descargar gratis</a>
+              </div>
+            </article>
+
+            <article class="pricing-card pricing-card--premium" data-parallax-speed="0.045">
+              <span class="pricing-badge">Más completo</span>
+              <h3>Premium</h3>
+              <p class="pricing-subtitle">
+                Para familias que vuelven de una consulta con más contexto, más lenguaje médico y más necesidad de explicarlo bien.
+              </p>
+
+              <div class="pricing-price">
+                <strong>3,99€</strong>
+                <span>/mes</span>
+              </div>
+              <div class="pricing-note">Sin permanencia</div>
+
+              <div class="pricing-list">
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                  <div>
+                    <strong>Cuentos ilimitados</strong>
+                    <span>Para releer, repetir y volver a esa conversación tantas veces como haga falta.</span>
+                  </div>
+                </div>
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                  <div>
+                    <strong>Corto, medio o largo</strong>
+                    <span>Elige si necesitas una explicación rápida o una historia con más calma y más contexto.</span>
+                  </div>
+                </div>
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                  <div>
+                    <strong>Lectura del cuento con IA y diferentes voces</strong>
+                    <span>Para escucharlo juntos, repetirlo con calma y volver a esa historia cuando el momento lo pida.</span>
+                  </div>
+                </div>
+                <div class="pricing-row">
+                  <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
+                  <div>
+                    <strong>Del informe al cuento</strong>
+                    <span>Resume lo importante, crea un diccionario del propio cuento y te deja una forma mucho más humana de explicarlo.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-actions" style="margin-top: 22px;">
+                <a class="btn btn-primary" href="#download-panel">Descargar y probar Premium</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor" id="download-panel">
+        <div class="container download-grid reveal">
+          <article class="info-card" style="background: linear-gradient(180deg, #ede9ff 0%, var(--neo-purple) 100%);" data-parallax-speed="0.03">
+            <span class="pill">Descargar Stories</span>
+            <h3>Déjala lista en tu móvil.</h3>
+            <p>Cuando llegue la conversación, mejor no empezar desde cero.</p>
+
+            <div class="download-strip" style="margin-top: 22px;">
+              <a class="store-btn" href="#">
+                <span class="store-btn__icon"></span>
+                <span class="store-btn__copy">
+                  <span class="store-btn__eyebrow">Descargar en</span>
+                  <span class="store-btn__title">App Store</span>
+                </span>
+              </a>
+              <a class="store-btn" href="#">
+                <span class="store-btn__icon">▶</span>
+                <span class="store-btn__copy">
+                  <span class="store-btn__eyebrow">Disponible en</span>
+                  <span class="store-btn__title">Google Play</span>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="info-card" data-parallax-speed="0.045">
+            <span class="pill">Así se usaría de verdad</span>
+            <h3>Tres momentos en los que ya encaja.</h3>
+            <div class="pricing-list" style="margin-top: 18px;">
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--premium">1</span>
+                <div>
+                  <strong>Antes de una vacuna</strong>
+                  <span>Un cuento corto para explicar qué va a pasar sin esperar a la sala de espera.</span>
+                </div>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--premium">2</span>
+                <div>
+                  <strong>Después de una radiografía</strong>
+                  <span>Releer la parte de la foto por dentro y seguir la conversación con menos susto.</span>
+                </div>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__mark pricing-row__mark--premium">3</span>
+                <div>
+                  <strong>Al volver con un informe</strong>
+                  <span>Premium lo convierte en cuento y en un diccionario común para seguir hablando en casa.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="cta-band reveal" data-parallax-speed="0.02">
+            <span class="pill">Child Lens Stories</span>
+            <h2 style="margin-top: 18px;">Descarga Stories antes de la próxima conversación.</h2>
+            <p>
+              Déjala lista ahora y resuelve la parte más difícil antes de que llegue el momento: cómo empezar a explicarlo en casa.
+            </p>
+
+            <div class="hero-actions" style="justify-content: center; margin-top: 24px;">
+              <a class="btn btn-primary" href="#download-panel">Descargar Stories</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <small>Stories by The Child Lens</small>
+        <small>Historias claras para conversaciones médicas en familia</small>
+      </div>
+    </footer>
+
+    <div class="floating-download">
+      <div class="floating-download__copy">
+        <strong>Descarga Stories</strong>
+        <span>Tenla lista antes de la próxima cita.</span>
+      </div>
+      <a class="btn btn-primary" href="#download-panel">Stores</a>
+    </div>
+
+    <script>
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const updateScrollProgress = () => {
+        const scrollable = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const progress = (window.scrollY / scrollable) * 100;
+        document.documentElement.style.setProperty(
+          "--scroll-progress",
+          `${Math.min(100, Math.max(0, progress)).toFixed(2)}%`
+        );
+      };
+
+      if (!prefersReducedMotion) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+
+        document.querySelectorAll(".reveal").forEach((element, index) => {
+          element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+          observer.observe(element);
+        });
+
+        const parallaxItems = Array.from(document.querySelectorAll("[data-parallax-speed]"));
+        let ticking = false;
+
+        const updateParallax = () => {
+          const viewport = window.innerHeight || 1;
+
+          parallaxItems.forEach((element) => {
+            const rect = element.getBoundingClientRect();
+            const distance = rect.top + rect.height / 2 - viewport / 2;
+            const speed = Number(element.dataset.parallaxSpeed || "0");
+            const offset = Math.max(-18, Math.min(18, distance * -speed));
+            element.style.setProperty("--parallax-y", `${offset.toFixed(2)}px`);
+          });
+
+          ticking = false;
+        };
+
+        const requestParallax = () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        };
+
+        updateParallax();
+        updateScrollProgress();
+        window.addEventListener("scroll", requestParallax, { passive: true });
+        window.addEventListener(
+          "scroll",
+          () => window.requestAnimationFrame(updateScrollProgress),
+          { passive: true }
+        );
+        window.addEventListener("resize", () => {
+          requestParallax();
+          updateScrollProgress();
+        });
+      } else {
+        document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+        updateScrollProgress();
+      }
+    </script>
+  </body>
+</html>
