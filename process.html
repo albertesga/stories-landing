@@ -3,18 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Child Lens Stories | Del informe al cuento</title>
+    <title>Child Lens Stories | Del contexto al cuento</title>
     <meta
       name="description"
-      content="Child Lens Stories transforma informes y situaciones médicas en cuentos claros, diccionarios de palabras y guía para acompañar mejor la conversación en casa."
+      content="Child Lens Stories te ayuda a explicar tratamientos, informes clínicos o enfermedades detectadas con lenguaje claro para tu hijo. Tú nos cuentas el contexto con tus palabras y Stories organiza lo importante, traduce palabras difíciles y crea un cuento adaptado."
     />
     <meta property="og:title" content="Child Lens Stories" />
     <meta
       property="og:description"
-      content="Del informe al cuento: una forma más clara y más humana de explicar situaciones médicas en familia."
+      content="Cuéntanos el contexto con tus palabras: Stories organiza lo importante, traduce palabras difíciles y crea un cuento adaptado para tu familia."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="./assets/social/stories-og-1200x630.png" />
+    <link rel="alternate" hreflang="es" href="./process.html" />
+    <link rel="alternate" hreflang="en" href="./process.html?lang=en" />
     <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
@@ -44,6 +46,10 @@
         --radius-md: 18px;
         --radius-pill: 999px;
         --container: 1180px;
+        --geo-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='9' y='9' width='82' height='82' rx='23' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4'/%3E%3C/svg%3E");
+        --geo-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='22' width='56' height='56' rx='16' transform='rotate(45 50 50)' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4'/%3E%3C/svg%3E");
+        --geo-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M29 11H71L89 31V69L71 89H29L11 69V31Z' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+        --geo-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 13L88 81H12Z' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
       }
 
       * {
@@ -216,6 +222,13 @@
         box-shadow: var(--shadow-lg);
       }
 
+      .store-btn--soon,
+      .store-btn--soon:hover {
+        cursor: default;
+        transform: none;
+        box-shadow: var(--shadow-md);
+      }
+
       .store-btn__icon {
         width: 42px;
         height: 42px;
@@ -300,6 +313,10 @@
       }
 
       .stack-card {
+        --stack-geo-width: 92px;
+        --stack-geo-height: 92px;
+        --stack-geo-svg: var(--geo-square);
+        --stack-geo-rotate: 12deg;
         position: absolute;
         left: 0;
         right: 0;
@@ -314,13 +331,12 @@
       .stack-card::after {
         content: "";
         position: absolute;
-        top: 18px;
-        right: 18px;
-        width: 86px;
-        height: 86px;
-        border: 2px solid var(--border);
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.45);
+        top: 14px;
+        right: 14px;
+        width: var(--stack-geo-width);
+        height: var(--stack-geo-height);
+        background: center / contain no-repeat var(--stack-geo-svg);
+        transform: rotate(var(--stack-geo-rotate));
       }
 
       .stack-card--one {
@@ -331,6 +347,10 @@
       }
 
       .stack-card--two {
+        --stack-geo-width: 84px;
+        --stack-geo-height: 84px;
+        --stack-geo-svg: var(--geo-diamond);
+        --stack-geo-rotate: 6deg;
         top: 108px;
         left: 26px;
         right: -26px;
@@ -340,6 +360,10 @@
       }
 
       .stack-card--three {
+        --stack-geo-width: 92px;
+        --stack-geo-height: 92px;
+        --stack-geo-svg: var(--geo-hex);
+        --stack-geo-rotate: 8deg;
         top: 216px;
         left: 52px;
         right: -52px;
@@ -510,6 +534,92 @@
         box-shadow: var(--shadow-md);
         transition: transform 220ms ease, box-shadow 220ms ease;
         transform: translateY(var(--parallax-y, 0px));
+      }
+
+      .feature-card,
+      .split-card,
+      .info-card,
+      .quote-card,
+      .situation-showcase,
+      .pricing-card,
+      .cta-band,
+      .step-item,
+      .eyebrow-copy,
+      .situation-group {
+        --card-geo-width: 96px;
+        --card-geo-height: 96px;
+        --card-geo-svg: var(--geo-square);
+        --card-geo-rotate: 12deg;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .feature-card::after,
+      .split-card::after,
+      .info-card::after,
+      .quote-card::after,
+      .situation-showcase::after,
+      .pricing-card::after,
+      .cta-band::after,
+      .step-item::after,
+      .eyebrow-copy::after,
+      .situation-group::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: var(--card-geo-width);
+        height: var(--card-geo-height);
+        background: center / contain no-repeat var(--card-geo-svg);
+        transform: rotate(var(--card-geo-rotate));
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .feature-card--mint,
+      .split-card--purple,
+      .pricing-card--premium,
+      .situation-group:nth-child(2n),
+      .situation-showcase {
+        --card-geo-width: 84px;
+        --card-geo-height: 84px;
+        --card-geo-svg: var(--geo-diamond);
+        --card-geo-rotate: 6deg;
+      }
+
+      .feature-card--coral,
+      .cta-band,
+      .eyebrow-copy,
+      .step-item--orange {
+        --card-geo-width: 92px;
+        --card-geo-height: 92px;
+        --card-geo-svg: var(--geo-triangle);
+        --card-geo-rotate: 8deg;
+      }
+
+      .info-card,
+      .quote-card,
+      .pricing-card--free,
+      .step-item--purple,
+      .situation-group:nth-child(3n) {
+        --card-geo-width: 94px;
+        --card-geo-height: 94px;
+        --card-geo-svg: var(--geo-hex);
+        --card-geo-rotate: 4deg;
+      }
+
+      .feature-card > *,
+      .split-card > *,
+      .info-card > *,
+      .quote-card > *,
+      .situation-showcase > *,
+      .pricing-card > *,
+      .cta-band > *,
+      .step-item > *,
+      .eyebrow-copy > *,
+      .situation-group > * {
+        position: relative;
+        z-index: 1;
       }
 
       .feature-card:hover,
@@ -1072,6 +1182,11 @@
         line-height: 1.4;
       }
 
+      .pricing-row div span:empty,
+      .pricing-row div span[hidden] {
+        display: none;
+      }
+
       .term-examples {
         display: grid;
         gap: 12px;
@@ -1425,6 +1540,23 @@
           padding: 24px 18px;
         }
 
+        .feature-card::after,
+        .split-card::after,
+        .info-card::after,
+        .quote-card::after,
+        .situation-showcase::after,
+        .pricing-card::after,
+        .cta-band::after,
+        .step-item::after,
+        .eyebrow-copy::after,
+        .situation-group::after {
+          top: 12px;
+          right: 12px;
+          width: 74px;
+          height: 74px;
+          border-radius: 24px;
+        }
+
         .floating-download {
           display: flex;
           align-items: center;
@@ -1435,6 +1567,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="./assets/legal-shared.css" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -1455,7 +1588,7 @@
         <nav class="site-nav" aria-label="Navegación principal">
           <a class="btn btn-secondary" href="#como-funciona">Cómo funciona</a>
           <a class="btn btn-secondary" href="#pricing">Planes</a>
-          <a class="btn btn-primary" href="#download-panel">Ver stores</a>
+          <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
         </nav>
       </div>
     </header>
@@ -1467,24 +1600,24 @@
             <span class="pill">Para familias y conversaciones médicas</span>
             <h1>Convierte <span class="accent-word">miedos</span> en cuentos.</h1>
             <p>
-              Stories convierte pruebas, revisiones, diagnósticos e informes en cuentos claros para leer con tu hij@ y empezar la conversación con más calma.
+              Cuéntanos el contexto con tus palabras. Stories organiza lo importante, traduce el lenguaje difícil y crea un cuento adaptado para ayudarte a explicar un tratamiento, un informe clínico o una enfermedad detectada.
             </p>
 
             <div class="download-strip">
-              <a class="store-btn" href="#download-panel">
+              <span class="store-btn store-btn--soon" aria-disabled="true">
                 <span class="store-btn__icon"></span>
                 <span class="store-btn__copy">
-                  <span class="store-btn__eyebrow">Descargar en</span>
-                  <span class="store-btn__title">App Store</span>
+                  <span class="store-btn__eyebrow">App Store</span>
+                  <span class="store-btn__title">SOON</span>
                 </span>
-              </a>
-              <a class="store-btn" href="#download-panel">
+              </span>
+              <span class="store-btn store-btn--soon" aria-disabled="true">
                 <span class="store-btn__icon">▶</span>
                 <span class="store-btn__copy">
-                  <span class="store-btn__eyebrow">Disponible en</span>
-                  <span class="store-btn__title">Google Play</span>
+                  <span class="store-btn__eyebrow">Google Play</span>
+                  <span class="store-btn__title">SOON</span>
                 </span>
-              </a>
+              </span>
             </div>
           </div>
 
@@ -1507,8 +1640,8 @@
                   Para Llívia
                 </span>
               </div>
-              <h3>Llívia y la foto especial por dentro</h3>
-              <span class="mini-cta">Escuchar narración →</span>
+              <h3>Llívia y la brújula del tratamiento</h3>
+              <span class="mini-cta">Escuchar cuento →</span>
             </article>
 
             <article class="stack-card stack-card--three">
@@ -1518,8 +1651,8 @@
                   Para Noa
                 </span>
               </div>
-              <h3>Noa y el mapa para el análisis de sangre</h3>
-              <span class="mini-cta">Ver qué hacer ahora →</span>
+              <h3>Noa y el mapa de las palabras difíciles</h3>
+              <span class="mini-cta">Ver guía familiar →</span>
             </article>
 
             <div class="phone-frame">
@@ -1527,9 +1660,9 @@
               <div class="phone-screen">
                 <img class="phone-screen__logo" src="./assets/stories-logo-full.svg" alt="" />
                 <div class="phone-store-list">
-                  <div class="phone-pill">Descargar en App Store</div>
-                  <div class="phone-pill" style="background: var(--neo-mint)">Disponible en Google Play</div>
-                  <div class="phone-pill" style="background: var(--neo-purple)">Leer, escuchar y seguir hablando</div>
+                  <div class="phone-pill">App Store · SOON</div>
+                  <div class="phone-pill" style="background: var(--neo-mint)">Google Play · SOON</div>
+                  <div class="phone-pill" style="background: var(--neo-purple)">Entrar en la app web</div>
                 </div>
               </div>
             </div>
@@ -1542,7 +1675,7 @@
           <aside class="eyebrow-copy reveal">
             <div class="eyebrow">Cómo sería</div>
             <h2 style="font-size: 34px; margin-bottom: 12px; line-height: 0.98; letter-spacing: -0.04em;">Un proceso para acompañar mejor, no para improvisar.</h2>
-            <p>La app no se queda en “crear un cuento”. Empieza por conocer a tu hij@, entiende la situación, traduce el lenguaje médico y te deja una forma más clara de acompañar.</p>
+            <p>La app empieza por el contexto que tú explicas, organiza lo importante, traduce el lenguaje médico y te deja una forma más clara de acompañar.</p>
           </aside>
 
           <div class="step-list reveal">
@@ -1562,9 +1695,9 @@
             <article class="step-item step-item--orange" data-parallax-speed="0.04">
               <div class="step-num" style="background: var(--neo-orange)">2</div>
               <div>
-                <h3>Comparte un informe o cuéntanos la situación</h3>
-                <p>Si tienes un informe, lo usamos como base. Si no, puedes elegir una situación médica y empezar desde ahí con un cuento igualmente adaptado.</p>
-                <p class="process-note">Sirve tanto para una vacuna como para una radiografía, una cirugía, un ingreso o una conversación más delicada al volver de consulta.</p>
+                <h3>Cuéntanos el caso con tus palabras</h3>
+                <p>Describe qué ha pasado, qué os han dicho, qué tratamiento empieza o qué parte de un informe clínico quieres explicar mejor.</p>
+                <p class="process-note">Sirve tanto para una vacuna como para empezar un tratamiento, explicar una enfermedad detectada o aterrizar una conversación al volver de consulta.</p>
               </div>
             </article>
 
@@ -1574,8 +1707,8 @@
                 <h3>Accede al diccionario del cuento</h3>
                 <p>Las palabras médicas se traducen a conceptos del propio cuento, para que familia y niñ@ puedan seguir usando ese lenguaje después sin volver al tono del hospital.</p>
                 <div class="profile-pills">
-                  <span class="profile-pill">TAC → Nave espacial</span>
-                  <span class="profile-pill">Analgésico → Superpoder de fuerza máxima</span>
+                  <span class="profile-pill">Tratamiento → Plan de ayuda</span>
+                  <span class="profile-pill">Efecto secundario → Ruido pasajero</span>
                 </div>
               </div>
             </article>
@@ -1595,39 +1728,39 @@
         <div class="container reveal">
           <div class="grid-2">
             <article class="info-card" style="background: linear-gradient(180deg, #fff3b9 0%, #fffaf0 100%);" data-parallax-speed="0.03">
-              <span class="pill">Del informe al cuento</span>
-              <h3>El mismo papel, pero llevado a casa de otra manera.</h3>
+              <span class="pill">Del contexto al cuento</span>
+              <h3>Lo que sabes del caso, explicado para casa.</h3>
               <div class="report-transform">
                 <div class="report-transform__row">
                   <div class="report-transform__box report-transform__box--source">
-                    <strong>En el informe</strong>
-                    <span>TAC para descartar causas del dolor.</span>
+                    <strong>Tú nos cuentas</strong>
+                    <span>Mañana empezamos un tratamiento y no sabemos cómo explicárselo sin asustarle.</span>
                   </div>
                   <div class="report-transform__arrow">→</div>
                   <div class="report-transform__box report-transform__box--story">
-                    <strong>En el cuento</strong>
-                    <span>La nave espacial que hace fotos por dentro para entender mejor el mapa del cuerpo.</span>
+                    <strong>Stories lo traduce</strong>
+                    <span>Un plan de ayuda que acompaña al cuerpo paso a paso, con palabras más claras y una historia adaptada.</span>
                   </div>
                 </div>
                 <div class="report-transform__row">
                   <div class="report-transform__box report-transform__box--source">
-                    <strong>En el informe</strong>
-                    <span>Analgésico si aparece dolor después de la prueba.</span>
+                    <strong>Tú nos cuentas</strong>
+                    <span>En el informe clínico aparecen palabras difíciles y queremos explicarlas bien.</span>
                   </div>
                   <div class="report-transform__arrow">→</div>
                   <div class="report-transform__box report-transform__box--story">
-                    <strong>En el cuento</strong>
-                    <span>El superpoder de fuerza máxima que ayuda al cuerpo a sentirse más tranquilo y fuerte.</span>
+                    <strong>Stories lo traduce</strong>
+                    <span>Un diccionario del cuento y una forma concreta de contarlo en familia sin volver al lenguaje del hospital.</span>
                   </div>
                 </div>
               </div>
-              <p class="report-note">No se trata de resumir un PDF. Se trata de darte una historia preparada para ese momento concreto y para ese niñ@ en particular.</p>
+              <p class="report-note">Lo diferencial es organizar lo importante, traducir palabras difíciles y darte una historia lista para esa conversación.</p>
             </article>
 
             <article class="info-card" style="background: linear-gradient(180deg, #d8fff0 0%, #ffffff 100%);" data-parallax-speed="0.045">
-              <span class="pill">Si no tienes informe</span>
-              <h3>También puedes empezar desde la situación.</h3>
-              <p>Stories ya cubre muchas conversaciones reales para que no dependas siempre de traer un documento médico a la app.</p>
+              <span class="pill">Contexto guiado</span>
+              <h3>Empieza desde lo que sabes del caso.</h3>
+              <p>Puedes empezar desde lo que te ha dicho el médico, desde un tratamiento que va a empezar o desde un caso frecuente que quieras preparar con calma.</p>
               <div class="situation-tag-grid" style="margin-top: 18px;">
                 <div class="situation-tag"><span class="situation-tag__icon" style="background: var(--neo-yellow)">💉</span><span>Vacuna</span></div>
                 <div class="situation-tag"><span class="situation-tag__icon" style="background: var(--neo-cyan)">🦷</span><span>Dentista</span></div>
@@ -1635,10 +1768,10 @@
                 <div class="situation-tag"><span class="situation-tag__icon" style="background: #ffe1c5">🚑</span><span>Urgencias</span></div>
                 <div class="situation-tag"><span class="situation-tag__icon" style="background: #f0ecff">🧲</span><span>Resonancia</span></div>
                 <div class="situation-tag"><span class="situation-tag__icon" style="background: #ddfff1">🏥</span><span>Ingreso</span></div>
-                <div class="situation-tag"><span class="situation-tag__icon" style="background: #fff2cb">💊</span><span>Tomar medicamento</span></div>
-                <div class="situation-tag"><span class="situation-tag__icon" style="background: #ffe1c5">👶</span><span>Nuevo hermanito</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #fff2cb">💊</span><span>Tratamiento nuevo</span></div>
+                <div class="situation-tag"><span class="situation-tag__icon" style="background: #ffe1c5">📄</span><span>Informe clínico</span></div>
               </div>
-              <p class="process-note">Puedes empezar rápido y pasar a Premium cuando necesites usar un informe real o un lenguaje todavía más afinado al caso.</p>
+              <p class="process-note">Puedes empezar rápido y pasar a Premium cuando necesites más contexto, un cuento más largo o una guía más afinada al caso.</p>
             </article>
           </div>
         </div>
@@ -1709,10 +1842,10 @@
           <div class="pricing-header">
             <div>
               <span class="pill">Planes</span>
-              <h2 style="margin-top: 18px;">Empieza gratis. Pasa a Premium cuando el caso necesita más contexto.</h2>
+              <h2 style="margin-top: 18px;">Empieza y prueba gratis. Pasa a Premium si lo necesitas.</h2>
             </div>
             <p class="section-intro" style="margin-bottom: 0;">
-              Gratis cubre conversaciones puntuales. Premium entra en juego cuando vuelves de consulta con un informe, más dudas y menos ganas de improvisar.
+              Gratis cubre conversaciones puntuales. Premium entra cuando necesitas explicar un tratamiento, un informe clínico o una enfermedad detectada con más contexto y menos improvisación.
             </p>
           </div>
 
@@ -1728,27 +1861,27 @@
                   <span class="pricing-row__mark pricing-row__mark--free">•</span>
                   <div>
                     <strong>3 cuentos a la semana</strong>
-                    <span>Para citas, pruebas o revisiones concretas.</span>
+                    <span></span>
                   </div>
                 </div>
                 <div class="pricing-row">
                   <span class="pricing-row__mark pricing-row__mark--free">•</span>
                   <div>
                     <strong>Cuento corto</strong>
-                    <span>Directo, amable y fácil de leer cuando necesitas empezar sin dar demasiadas vueltas.</span>
+                    <span></span>
                   </div>
                 </div>
                 <div class="pricing-row">
                   <span class="pricing-row__mark pricing-row__mark--free">•</span>
                   <div>
                     <strong>Glosario y siguiente paso</strong>
-                    <span>Para que la conversación no se corte al terminar el cuento.</span>
+                    <span></span>
                   </div>
                 </div>
               </div>
 
               <div class="hero-actions" style="margin-top: 22px;">
-                <a class="btn btn-secondary" href="#download-panel">Descargar gratis</a>
+                <a class="btn btn-secondary" href="https://appstories.thechildlens.com">Entrar</a>
               </div>
             </article>
 
@@ -1756,7 +1889,7 @@
               <span class="pricing-badge">Más completo</span>
               <h3>Premium</h3>
               <p class="pricing-subtitle">
-                Para familias que vuelven de una consulta con más contexto, más lenguaje médico y más necesidad de explicarlo bien.
+                Para familias que necesitan explicar bien un tratamiento, un informe clínico o una enfermedad detectada sin improvisar.
               </p>
 
               <div class="pricing-price">
@@ -1770,34 +1903,34 @@
                   <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
                   <div>
                     <strong>Cuentos ilimitados</strong>
-                    <span>Para releer, repetir y volver a esa conversación tantas veces como haga falta.</span>
+                    <span></span>
                   </div>
                 </div>
                 <div class="pricing-row">
                   <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
                   <div>
                     <strong>Corto, medio o largo</strong>
-                    <span>Elige si necesitas una explicación rápida o una historia con más calma y más contexto.</span>
+                    <span></span>
                   </div>
                 </div>
                 <div class="pricing-row">
                   <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
                   <div>
                     <strong>Lectura del cuento con IA y diferentes voces</strong>
-                    <span>Para escucharlo juntos, repetirlo con calma y volver a esa historia cuando el momento lo pida.</span>
+                    <span></span>
                   </div>
                 </div>
                 <div class="pricing-row">
                   <span class="pricing-row__mark pricing-row__mark--premium">✓</span>
                   <div>
-                    <strong>Del informe al cuento</strong>
-                    <span>Resume lo importante, crea un diccionario del propio cuento y te deja una forma mucho más humana de explicarlo.</span>
+                    <strong>Contexto guiado y lenguaje claro</strong>
+                    <span></span>
                   </div>
                 </div>
               </div>
 
               <div class="hero-actions" style="margin-top: 22px;">
-                <a class="btn btn-primary" href="#download-panel">Descargar y probar Premium</a>
+                <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
               </div>
             </article>
           </div>
@@ -1807,25 +1940,25 @@
       <section class="section section-anchor" id="download-panel">
         <div class="container download-grid reveal">
           <article class="info-card" style="background: linear-gradient(180deg, #ede9ff 0%, var(--neo-purple) 100%);" data-parallax-speed="0.03">
-            <span class="pill">Descargar Stories</span>
-            <h3>Déjala lista en tu móvil.</h3>
-            <p>Cuando llegue la conversación, mejor no empezar desde cero.</p>
+            <span class="pill">Entrar en Stories</span>
+            <h3>Ábrela cuando llegue la conversación.</h3>
+            <p>Accede a la app web y tenla lista.</p>
 
             <div class="download-strip" style="margin-top: 22px;">
-              <a class="store-btn" href="#">
+              <span class="store-btn store-btn--soon" aria-disabled="true">
                 <span class="store-btn__icon"></span>
                 <span class="store-btn__copy">
-                  <span class="store-btn__eyebrow">Descargar en</span>
-                  <span class="store-btn__title">App Store</span>
+                  <span class="store-btn__eyebrow">App Store</span>
+                  <span class="store-btn__title">SOON</span>
                 </span>
-              </a>
-              <a class="store-btn" href="#">
+              </span>
+              <span class="store-btn store-btn--soon" aria-disabled="true">
                 <span class="store-btn__icon">▶</span>
                 <span class="store-btn__copy">
-                  <span class="store-btn__eyebrow">Disponible en</span>
-                  <span class="store-btn__title">Google Play</span>
+                  <span class="store-btn__eyebrow">Google Play</span>
+                  <span class="store-btn__title">SOON</span>
                 </span>
-              </a>
+              </span>
             </div>
           </article>
 
@@ -1836,22 +1969,22 @@
               <div class="pricing-row">
                 <span class="pricing-row__mark pricing-row__mark--premium">1</span>
                 <div>
-                  <strong>Antes de una vacuna</strong>
-                  <span>Un cuento corto para explicar qué va a pasar sin esperar a la sala de espera.</span>
+                  <strong>Antes de empezar un tratamiento</strong>
+                  <span>Un cuento claro y una primera forma de explicarlo antes de la primera toma o la primera sesión.</span>
                 </div>
               </div>
               <div class="pricing-row">
                 <span class="pricing-row__mark pricing-row__mark--premium">2</span>
                 <div>
-                  <strong>Después de una radiografía</strong>
-                  <span>Releer la parte de la foto por dentro y seguir la conversación con menos susto.</span>
+                  <strong>Después de una enfermedad detectada</strong>
+                  <span>Para ordenar lo que os han dicho y traducirlo a palabras que sí se pueden conversar en casa.</span>
                 </div>
               </div>
               <div class="pricing-row">
                 <span class="pricing-row__mark pricing-row__mark--premium">3</span>
                 <div>
-                  <strong>Al volver con un informe</strong>
-                  <span>Premium lo convierte en cuento y en un diccionario común para seguir hablando en casa.</span>
+                  <strong>Al explicar un informe clínico en familia</strong>
+                  <span>Stories organiza lo importante, traduce palabras difíciles y te deja una guía para seguir hablando.</span>
                 </div>
               </div>
             </div>
@@ -1863,34 +1996,56 @@
         <div class="container">
           <div class="cta-band reveal" data-parallax-speed="0.02">
             <span class="pill">Child Lens Stories</span>
-            <h2 style="margin-top: 18px;">Descarga Stories antes de la próxima conversación.</h2>
+            <h2 style="margin-top: 18px;">Entra en Stories antes de la próxima conversación.</h2>
             <p>
-              Déjala lista ahora y resuelve la parte más difícil antes de que llegue el momento: cómo empezar a explicarlo en casa.
+              Accede a la app y tenla lista para explicar un tratamiento, un diagnóstico o un informe clínico con palabras más claras y un cuento adaptado.
             </p>
 
             <div class="hero-actions" style="justify-content: center; margin-top: 24px;">
-              <a class="btn btn-primary" href="#download-panel">Descargar Stories</a>
+              <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section section-anchor">
+        <div class="container">
+          <article class="site-legal-panel reveal" data-parallax-speed="0.018">
+            <div class="site-legal-panel__inner">
+              <h2 class="site-legal-panel__title">No sustituye el consejo de tu médico.</h2>
+              <p class="site-legal-panel__body">
+                Stories te ayuda a ordenar el contexto y explicarlo mejor en casa.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <div class="container footer__inner">
-        <small>Stories by The Child Lens</small>
-        <small>Historias claras para conversaciones médicas en familia</small>
+        <div class="footer__brand">
+          <small class="footer__brand-line">Stories by The Child Lens</small>
+          <small class="footer__tagline">Historias claras para tratamientos, diagnósticos y conversaciones médicas en familia</small>
+          <small class="footer__microcopy">La familia aporta el contexto con sus palabras. Stories ayuda a explicarlo mejor en casa; no sustituye el consejo de tu médico.</small>
+        </div>
+        <nav class="footer__legal" aria-label="Enlaces legales">
+          <a href="./privacy.html">Privacidad</a>
+          <a href="./terms.html">Términos</a>
+          <a href="./cookies.html">Cookies</a>
+        </nav>
       </div>
     </footer>
 
     <div class="floating-download">
       <div class="floating-download__copy">
-        <strong>Descarga Stories</strong>
-        <span>Tenla lista antes de la próxima cita.</span>
+        <strong>Entrar en Stories</strong>
+        <span>Abre la app para la próxima conversación difícil.</span>
       </div>
-      <a class="btn btn-primary" href="#download-panel">Stores</a>
+      <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
     </div>
 
+    <script src="./assets/secondary-copy.js"></script>
     <script>
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

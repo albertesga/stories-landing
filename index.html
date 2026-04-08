@@ -3,18 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Child Lens Stories | Del informe al cuento</title>
+    <title>Child Lens Stories | Del contexto al cuento</title>
     <meta
       name="description"
-      content="Child Lens Stories transforma informes y situaciones médicas en cuentos claros, diccionarios de palabras y guía para acompañar mejor la conversación en casa."
+      content="Child Lens Stories te ayuda a explicar tratamientos, informes clínicos o enfermedades detectadas con lenguaje claro para tu hijo. Tú nos cuentas el contexto con tus palabras y Stories organiza lo importante, traduce palabras difíciles y crea un cuento adaptado."
     />
     <meta property="og:title" content="Child Lens Stories" />
     <meta
       property="og:description"
-      content="Del informe al cuento: una forma más clara y más humana de explicar situaciones médicas en familia."
+      content="Cuéntanos el contexto con tus palabras: Stories organiza lo importante, traduce palabras difíciles y crea un cuento adaptado para tu familia."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="./assets/social/stories-og-1200x630.png" />
+    <link rel="alternate" hreflang="es" href="./index.html" />
+    <link rel="alternate" hreflang="en" href="./index.html?lang=en" />
     <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
@@ -44,6 +46,10 @@
         --radius-md: 18px;
         --radius-pill: 999px;
         --container: 1180px;
+        --geo-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='9' y='9' width='82' height='82' rx='23' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4'/%3E%3C/svg%3E");
+        --geo-diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='22' width='56' height='56' rx='16' transform='rotate(45 50 50)' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4'/%3E%3C/svg%3E");
+        --geo-hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M29 11H71L89 31V69L71 89H29L11 69V31Z' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+        --geo-triangle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 13L88 81H12Z' fill='%23FFFFFF' fill-opacity='.42' stroke='%231A1A1A' stroke-opacity='.18' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
       }
 
       * {
@@ -268,6 +274,13 @@
         box-shadow: var(--shadow-lg);
       }
 
+      .store-btn--soon,
+      .store-btn--soon:hover {
+        cursor: default;
+        transform: none;
+        box-shadow: var(--shadow-md);
+      }
+
       .store-btn__icon {
         width: 42px;
         height: 42px;
@@ -319,8 +332,13 @@
         padding-bottom: 18px;
       }
 
+      .hero-pill {
+        margin-bottom: 10px;
+        background: linear-gradient(180deg, #ffffff 0%, #fff3b9 100%);
+      }
+
       .hero-copy h1 {
-        margin: 14px 0 18px;
+        margin: 12px 0 18px;
         max-width: 8.2ch;
         font-size: clamp(42px, 5.8vw, 76px);
         line-height: 0.92;
@@ -333,10 +351,10 @@
 
       .hero-copy p {
         margin: 0;
-        max-width: 34ch;
+        max-width: 36ch;
         color: var(--neutral-700);
-        font-size: clamp(16px, 1.55vw, 18px);
-        line-height: 1.56;
+        font-size: clamp(16px, 1.6vw, 19px);
+        line-height: 1.58;
       }
 
       .download-strip {
@@ -344,53 +362,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
         margin-top: 28px;
-      }
-
-      .hero-proof {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 26px;
-      }
-
-      .hero-proof__item {
-        display: grid;
-        grid-template-columns: 12px 1fr;
-        gap: 12px;
-        align-items: start;
-        padding-top: 14px;
-        border-top: 2px solid rgba(26, 26, 26, 0.14);
-        transition: transform 220ms ease, border-color 220ms ease;
-        transform: translateY(var(--parallax-y, 0px));
-      }
-
-      .hero-proof__item:hover {
-        transform: translateY(calc(var(--parallax-y, 0px) - 4px));
-        border-color: rgba(26, 26, 26, 0.28);
-      }
-
-      .hero-proof__dot {
-        width: 12px;
-        height: 12px;
-        margin-top: 4px;
-        border: 2px solid var(--border);
-        border-radius: 999px;
-        background: var(--neo-yellow);
-        box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.95);
-      }
-
-      .hero-proof__item strong {
-        display: block;
-        margin-bottom: 3px;
-        font-size: 14px;
-        line-height: 1.15;
-      }
-
-      .hero-proof__item span {
-        display: block;
-        color: var(--neutral-600);
-        font-size: 13px;
-        line-height: 1.45;
       }
 
       .hero-stack {
@@ -411,6 +382,10 @@
       }
 
       .stack-card {
+        --stack-geo-width: 92px;
+        --stack-geo-height: 92px;
+        --stack-geo-svg: var(--geo-square);
+        --stack-geo-rotate: 12deg;
         position: absolute;
         left: 0;
         right: 0;
@@ -426,13 +401,12 @@
       .stack-card::after {
         content: "";
         position: absolute;
-        top: 18px;
-        right: 18px;
-        width: 86px;
-        height: 86px;
-        border: 2px solid var(--border);
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.45);
+        top: 14px;
+        right: 14px;
+        width: var(--stack-geo-width);
+        height: var(--stack-geo-height);
+        background: center / contain no-repeat var(--stack-geo-svg);
+        transform: rotate(var(--stack-geo-rotate));
       }
 
       .stack-card--one {
@@ -443,6 +417,10 @@
       }
 
       .stack-card--two {
+        --stack-geo-width: 84px;
+        --stack-geo-height: 84px;
+        --stack-geo-svg: var(--geo-diamond);
+        --stack-geo-rotate: 6deg;
         top: 102px;
         left: 28px;
         right: -20px;
@@ -452,6 +430,10 @@
       }
 
       .stack-card--three {
+        --stack-geo-width: 92px;
+        --stack-geo-height: 92px;
+        --stack-geo-svg: var(--geo-hex);
+        --stack-geo-rotate: 8deg;
         top: 218px;
         left: 58px;
         right: -48px;
@@ -1018,6 +1000,98 @@
         box-shadow: var(--shadow-md);
         transition: transform 220ms ease, box-shadow 220ms ease;
         transform: translateY(var(--parallax-y, 0px));
+      }
+
+      .feature-card,
+      .split-card,
+      .info-card,
+      .quote-card,
+      .situation-showcase,
+      .pricing-card,
+      .cta-band,
+      .step-item,
+      .eyebrow-copy,
+      .story-flow__step-card,
+      .situation-group {
+        --card-geo-width: 96px;
+        --card-geo-height: 96px;
+        --card-geo-svg: var(--geo-square);
+        --card-geo-rotate: 12deg;
+        position: relative;
+        isolation: isolate;
+      }
+
+      .feature-card::after,
+      .split-card::after,
+      .info-card::after,
+      .quote-card::after,
+      .situation-showcase::after,
+      .pricing-card::after,
+      .cta-band::after,
+      .step-item::after,
+      .eyebrow-copy::after,
+      .story-flow__step-card::after,
+      .situation-group::after {
+        content: "";
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: var(--card-geo-width);
+        height: var(--card-geo-height);
+        background: center / contain no-repeat var(--card-geo-svg);
+        transform: rotate(var(--card-geo-rotate));
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .feature-card--mint,
+      .split-card--purple,
+      .pricing-card--premium,
+      .story-flow__step-card--purple,
+      .situation-group:nth-child(2n),
+      .situation-showcase {
+        --card-geo-width: 84px;
+        --card-geo-height: 84px;
+        --card-geo-svg: var(--geo-diamond);
+        --card-geo-rotate: 6deg;
+      }
+
+      .feature-card--coral,
+      .cta-band,
+      .eyebrow-copy,
+      .story-flow__step-card--orange,
+      .step-item--orange {
+        --card-geo-width: 92px;
+        --card-geo-height: 92px;
+        --card-geo-svg: var(--geo-triangle);
+        --card-geo-rotate: 8deg;
+      }
+
+      .info-card,
+      .quote-card,
+      .pricing-card--free,
+      .story-flow__step-card--yellow,
+      .step-item--purple,
+      .situation-group:nth-child(3n) {
+        --card-geo-width: 94px;
+        --card-geo-height: 94px;
+        --card-geo-svg: var(--geo-hex);
+        --card-geo-rotate: 4deg;
+      }
+
+      .feature-card > *,
+      .split-card > *,
+      .info-card > *,
+      .quote-card > *,
+      .situation-showcase > *,
+      .pricing-card > *,
+      .cta-band > *,
+      .step-item > *,
+      .eyebrow-copy > *,
+      .story-flow__step-card > *,
+      .situation-group > * {
+        position: relative;
+        z-index: 1;
       }
 
       .feature-card:hover,
@@ -1602,6 +1676,10 @@
         transform: none;
       }
 
+      .story-scene--report .story-scene__panel {
+        align-items: center;
+      }
+
       .story-scene__eyebrow {
         display: inline-flex;
         margin-bottom: 14px;
@@ -1639,45 +1717,78 @@
       }
 
       .report-visual {
-        display: grid;
-        grid-template-columns: 1.08fr 0.92fr;
-        gap: 16px;
-        align-items: stretch;
+        position: relative;
+        display: flex;
+        justify-content: center;
         margin-top: 20px;
+        perspective: 1400px;
+      }
+
+      .report-visual::before {
+        content: "";
+        position: absolute;
+        inset: 26px 56px 12px 56px;
+        border-radius: 36px;
+        background:
+          radial-gradient(
+            circle at 38% 30%,
+            rgba(255, 224, 111, 0.34) 0%,
+            rgba(255, 225, 197, 0.22) 34%,
+            rgba(164, 155, 254, 0.14) 62%,
+            transparent 80%
+          );
+        filter: blur(26px);
+        opacity: 0.92;
+        pointer-events: none;
       }
 
       .report-card {
         position: relative;
+        z-index: 1;
+        width: min(100%, 560px);
         padding: 22px 18px 18px;
         border: 2px solid var(--border);
-        border-radius: 24px;
-        background: linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+        border-radius: 28px;
+        background: linear-gradient(180deg, #fff7d1 0%, #fffdf8 100%);
         box-shadow: var(--shadow-md);
+        overflow: hidden;
+        transform: translate3d(0, 0, 0) rotate(-2.2deg);
       }
 
       .report-card::before {
+        content: none;
+      }
+
+      .report-card::after {
         content: "";
         position: absolute;
-        right: 20px;
-        top: -12px;
-        width: 86px;
-        height: 18px;
-        border: 2px solid var(--border);
-        border-radius: 999px;
-        background: var(--charcoal);
-        box-shadow: var(--shadow-sm);
+        right: -18px;
+        top: -20px;
+        width: 118px;
+        height: 118px;
+        border-radius: 32px;
+        background: rgba(255, 255, 255, 0.34);
+        border: 2px solid rgba(26, 26, 26, 0.08);
+        transform: rotate(12deg);
+      }
+
+      .report-card__head {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 14px;
+        padding-left: 0;
+        min-height: auto;
       }
 
       .report-card__meta {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-bottom: 14px;
+        margin-bottom: 0;
       }
 
       .report-card__meta span,
-      .report-card__tags span,
-      .report-pick span {
+      .report-card__tags span {
         display: inline-flex;
         align-items: center;
         min-height: 30px;
@@ -1692,60 +1803,78 @@
       }
 
       .report-card__title {
-        margin: 0 0 12px;
-        font-size: 26px;
-        line-height: 1;
-        letter-spacing: -0.04em;
+        margin: 0;
+        font-size: clamp(24px, 2.5vw, 30px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        max-width: 10ch;
       }
 
       .report-card__rows {
         display: grid;
-        gap: 10px;
+        gap: 12px;
       }
 
-      .report-card__rows span {
-        display: block;
-        height: 12px;
+      .report-card__prompt {
+        padding: 14px 14px 15px;
+        border: 2px solid rgba(26, 26, 26, 0.12);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .report-card__prompt-label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 10px;
+        border: 2px solid var(--border);
         border-radius: 999px;
-        background:
-          linear-gradient(
-            90deg,
-            rgba(26, 26, 26, 0.08) 0%,
-            rgba(255, 255, 255, 0.78) 38%,
-            rgba(26, 26, 26, 0.08) 72%,
-            rgba(26, 26, 26, 0.04) 100%
-          );
-        background-size: 200% 100%;
-        animation: report-line-shimmer 2.8s ease-in-out infinite;
-        transform-origin: left center;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: var(--shadow-sm);
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
       }
 
-      .report-card__rows span:nth-child(1) { width: 92%; }
-      .report-card__rows span:nth-child(2) { width: 78%; }
-      .report-card__rows span:nth-child(3) { width: 86%; }
-      .report-card__rows span:nth-child(4) { width: 63%; }
+      .report-card__prompt-value {
+        margin: 10px 0 0;
+        color: var(--charcoal);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.45;
+      }
 
-      .report-card__rows span:nth-child(1) { animation-delay: 0ms; }
-      .report-card__rows span:nth-child(2) { animation-delay: 180ms; }
-      .report-card__rows span:nth-child(3) { animation-delay: 360ms; }
-      .report-card__rows span:nth-child(4) { animation-delay: 540ms; }
+      .report-card__prompt-value:empty {
+        display: none;
+      }
 
-      @keyframes report-line-shimmer {
-        0% {
-          background-position: 100% 0;
-          transform: scaleX(1);
-          opacity: 0.84;
-        }
-        50% {
-          background-position: 0% 0;
-          transform: scaleX(0.985);
-          opacity: 1;
-        }
-        100% {
-          background-position: -100% 0;
-          transform: scaleX(1);
-          opacity: 0.84;
-        }
+      .report-card__summary {
+        display: grid;
+        gap: 6px;
+        padding: 14px 14px 15px;
+        border: 2px dashed rgba(26, 26, 26, 0.26);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .report-card__summary strong {
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .report-card__summary span {
+        color: var(--neutral-700);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .report-card__summary:empty,
+      .report-card__summary[hidden] {
+        display: none;
       }
 
       .report-card__tags {
@@ -1755,37 +1884,29 @@
         margin-top: 14px;
       }
 
+      .report-card__tags:empty,
+      .report-card__tags[hidden] {
+        display: none;
+      }
+
       .report-card__tags span:nth-child(1) { background: rgba(255, 224, 111, 0.45); }
       .report-card__tags span:nth-child(2) { background: rgba(164, 155, 254, 0.24); }
       .report-card__tags span:nth-child(3) { background: rgba(120, 232, 223, 0.28); }
 
-      .report-pick {
-        display: grid;
-        align-content: start;
-        gap: 12px;
-        padding: 18px;
-        border: 2px solid var(--border);
-        border-radius: 24px;
-        background: linear-gradient(180deg, #eefdf8 0%, #ffffff 100%);
-        box-shadow: var(--shadow-md);
+      @media (prefers-reduced-motion: no-preference) {
+        .report-card {
+          animation: report-card-float 7.6s ease-in-out infinite;
+        }
       }
 
-      .report-pick strong {
-        font-size: 20px;
-        line-height: 1.02;
-        letter-spacing: -0.03em;
+      @keyframes report-card-float {
+        0%, 100% {
+          transform: translate3d(0, 0, 0) rotate(-2.2deg);
+        }
+        50% {
+          transform: translate3d(-8px, -12px, 0) rotate(-3.1deg);
+        }
       }
-
-      .report-pick__grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .report-pick__grid span:nth-child(1) { background: rgba(255, 224, 111, 0.5); }
-      .report-pick__grid span:nth-child(2) { background: rgba(164, 155, 254, 0.22); }
-      .report-pick__grid span:nth-child(3) { background: rgba(255, 225, 197, 0.55); }
-      .report-pick__grid span:nth-child(4) { background: rgba(120, 232, 223, 0.3); }
 
       @keyframes landing-avatar-eye-open-both {
         0%, 24%, 100% { opacity: 1; }
@@ -2072,7 +2193,7 @@
 
       .story-reader {
         display: grid;
-        gap: 12px;
+        gap: 14px;
       }
 
       .story-reader__surface {
@@ -2118,11 +2239,24 @@
       }
 
       .story-term {
+        --story-term-fill: rgba(120, 232, 223, 0.16);
+        --story-term-glow: rgba(120, 232, 223, 0.34);
         position: relative;
-        display: inline;
-        padding: 0;
+        display: inline-block;
+        margin: 0 -0.06em;
+        padding: 0 0.06em 0.03em;
         border: 0;
-        background: none;
+        border-radius: 0.42em;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0) 58%,
+          var(--story-term-fill) 58%,
+          var(--story-term-fill) 100%
+        );
+        background-repeat: no-repeat;
+        background-position: 0 100%;
+        background-size: 100% 0.48em;
         font: inherit;
         font-weight: 900;
         text-decoration-line: underline;
@@ -2130,13 +2264,93 @@
         text-decoration-thickness: 0.1em;
         text-underline-offset: 0.14em;
         cursor: pointer;
-        transition: transform 160ms ease, opacity 160ms ease;
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        transform-origin: 50% 88%;
+        transition: transform 160ms ease, opacity 160ms ease, box-shadow 180ms ease, background-size 180ms ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .story-reader__page.is-active .story-term {
+          animation: story-term-invite 2.8s ease-in-out infinite;
+        }
+      }
+
+      @keyframes story-term-invite {
+        0%, 100% {
+          transform: translateY(0) scale(1);
+          background-size: 100% 0.48em;
+          box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        14% {
+          transform: translateY(-2px) scale(1.018);
+          background-size: 100% 0.72em;
+          box-shadow: 0 14px 18px -18px var(--story-term-glow);
+        }
+
+        24% {
+          transform: translateY(0) scale(1);
+          background-size: 100% 0.54em;
+          box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        62% {
+          transform: translateY(0) scale(1);
+          background-size: 100% 0.54em;
+          box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        72% {
+          transform: translateY(-1px) scale(1.012);
+          background-size: 100% 0.66em;
+          box-shadow: 0 10px 14px -16px var(--story-term-glow);
+        }
+
+        82% {
+          transform: translateY(0) scale(1);
+          background-size: 100% 0.52em;
+          box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
       }
 
       .story-term:hover,
       .story-term:focus-visible,
+      .story-term--hinted,
       .story-term.is-open {
-        transform: translateY(-1px);
+        animation: none;
+        transform: translateY(-1px) scale(1.02);
+        background-size: 100% 0.74em;
+        box-shadow: 0 14px 18px -18px var(--story-term-glow);
+      }
+
+      .story-term--hinted {
+        animation: story-term-spotlight 1600ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+      }
+
+      @keyframes story-term-spotlight {
+        0%, 100% {
+          transform: translateY(0) scale(1);
+          background-size: 100% 0.52em;
+          box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        30% {
+          transform: translateY(-2px) scale(1.04);
+          background-size: 100% 0.88em;
+          box-shadow: 0 16px 24px -18px var(--story-term-glow);
+        }
+
+        58% {
+          transform: translateY(0) scale(1);
+          background-size: 100% 0.58em;
+          box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        76% {
+          transform: translateY(-1px) scale(1.02);
+          background-size: 100% 0.74em;
+          box-shadow: 0 10px 18px -18px var(--story-term-glow);
+        }
       }
 
       .story-term:focus-visible {
@@ -2199,16 +2413,22 @@
 
       .story-term--mint {
         color: var(--neo-cyan);
+        --story-term-fill: rgba(120, 232, 223, 0.18);
+        --story-term-glow: rgba(120, 232, 223, 0.4);
         text-decoration-color: rgba(120, 232, 223, 0.82);
       }
 
       .story-term--yellow {
         color: #d28d00;
+        --story-term-fill: rgba(255, 224, 111, 0.22);
+        --story-term-glow: rgba(240, 167, 0, 0.38);
         text-decoration-color: rgba(240, 167, 0, 0.72);
       }
 
       .story-term--purple {
         color: var(--neo-purple);
+        --story-term-fill: rgba(164, 155, 254, 0.22);
+        --story-term-glow: rgba(164, 155, 254, 0.42);
         text-decoration-color: rgba(164, 155, 254, 0.82);
       }
 
@@ -2216,39 +2436,48 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 14px;
-        margin-top: 10px;
+        gap: 12px;
+        margin: 0 auto;
       }
 
       .story-reader__button {
-        width: 48px;
-        height: 48px;
+        width: 56px;
+        height: 56px;
         border: 2px solid var(--border);
-        border-radius: 16px;
+        border-radius: 18px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: var(--shadow-sm);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 247, 209, 0.94) 100%);
+        box-shadow: var(--shadow-md);
         color: var(--charcoal);
-        font-size: 18px;
+        font-size: 20px;
         font-weight: 900;
         cursor: pointer;
-        transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+        transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease, background 180ms ease;
       }
 
       .story-reader__button:hover:not(:disabled) {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .story-reader__button:focus-visible {
+        outline: 2px solid rgba(45, 45, 45, 0.22);
+        outline-offset: 4px;
       }
 
       .story-reader__button--hint {
-        animation: story-next-nudge 1200ms cubic-bezier(0.22, 1, 0.36, 1) 2;
+        animation:
+          story-next-nudge 1200ms cubic-bezier(0.22, 1, 0.36, 1) 2,
+          story-button-pulse 1200ms ease-out 2;
       }
 
       .story-reader__button:disabled {
         opacity: 0.38;
         cursor: default;
+        box-shadow: var(--shadow-sm);
+        background: rgba(255, 255, 255, 0.8);
       }
 
       @keyframes story-next-nudge {
@@ -2259,18 +2488,29 @@
         72% { transform: translateX(0); }
       }
 
+      @keyframes story-button-pulse {
+        0%, 100% {
+          box-shadow: var(--shadow-md);
+        }
+        30% {
+          box-shadow:
+            0 0 0 10px rgba(255, 224, 111, 0),
+            var(--shadow-lg);
+        }
+      }
+
       .story-reader__count {
         display: inline-flex;
         justify-content: center;
         align-items: center;
         gap: 6px;
         min-width: 132px;
-        min-height: 48px;
+        min-height: 52px;
         padding: 0 16px;
         border: 2px solid var(--border);
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.92);
-        box-shadow: var(--shadow-sm);
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: var(--shadow-md);
         font-size: 13px;
         font-weight: 900;
         line-height: 1;
@@ -2664,12 +2904,21 @@
         line-height: 1.45;
       }
 
+      .plan-points li div span:empty {
+        display: none;
+      }
+
       .plan-cta-note {
         margin-top: 12px;
         color: var(--neutral-600);
         font-size: 14px;
         font-weight: 700;
         line-height: 1.5;
+      }
+
+      .plan-cta-note:empty,
+      .plan-cta-note[hidden] {
+        display: none;
       }
 
       .pricing-list {
@@ -2946,7 +3195,6 @@
           grid-template-columns: 1fr;
         }
 
-        .hero-proof,
         .pricing-compare {
           grid-template-columns: 1fr;
         }
@@ -2978,6 +3226,11 @@
         }
 
         .site-nav {
+          display: flex;
+          margin-left: auto;
+        }
+
+        .site-nav > :not(.site-nav__lang-switch) {
           display: none;
         }
 
@@ -3021,16 +3274,75 @@
         }
 
         .site-header__inner {
-          justify-content: flex-start;
-          align-items: center;
+          position: relative;
+          display: block;
+          gap: 12px;
+        }
+
+        .site-nav {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: auto;
+          margin-left: 0;
+        }
+
+        .site-nav .btn {
+          min-height: 42px;
+          padding: 0 16px;
         }
 
         .site-logo {
+          display: inline-block;
           padding-bottom: 10px;
+        }
+
+        .site-logo__main img {
+          height: 42px;
         }
 
         .site-logo__sub {
           left: 58px;
+          bottom: 2px;
+        }
+
+        .site-logo__sub img {
+          height: 11px;
+        }
+
+        .report-card {
+          padding: 18px 16px 16px;
+        }
+
+        .report-card::before {
+          left: 16px;
+          top: 16px;
+          width: 44px;
+          height: 44px;
+          border-radius: 16px;
+        }
+
+        .report-card::after {
+          width: 92px;
+          height: 92px;
+          right: -18px;
+          top: -18px;
+        }
+
+        .report-card__head {
+          gap: 8px;
+          min-height: 52px;
+          margin-bottom: 12px;
+          padding-left: 0;
+        }
+
+        .report-card__meta {
+          gap: 6px;
+        }
+
+        .report-card__title {
+          font-size: 24px;
+          max-width: 9ch;
         }
 
         .hero {
@@ -3046,10 +3358,8 @@
           margin: 14px 0 16px;
         }
 
-        .hero-proof {
-          grid-template-columns: 1fr;
-          gap: 8px;
-          margin-top: 20px;
+        .hero-pill {
+          margin-bottom: 8px;
         }
 
         .hero-stack {
@@ -3096,20 +3406,31 @@
         }
 
         .story-flow__step {
-          min-height: 58vh;
+          min-height: auto;
+          align-items: stretch;
         }
 
         .story-flow {
           grid-template-columns: 1fr;
+          gap: 16px;
         }
 
         .story-flow__column {
-          display: none;
+          display: grid;
+          order: 1;
+        }
+
+        .story-flow__steps {
+          gap: 14px;
         }
 
         .story-flow__step-card {
           padding: 20px 18px 20px;
           border-radius: 24px;
+          opacity: 1;
+          transform: none;
+          border-color: var(--border);
+          box-shadow: var(--shadow-md);
         }
 
         .story-flow__step-top {
@@ -3128,54 +3449,11 @@
           font-size: 30px;
         }
 
-        .story-flow__visual {
-          position: static;
-          top: auto;
-        }
-
-        .story-flow__scenes {
-          min-height: auto;
-          display: grid;
-          gap: 22px;
-        }
-
-        .story-scene,
-        .story-scene.is-before,
-        .story-scene.is-after,
-        .story-scene.is-current {
-          position: relative;
-          inset: auto;
-          opacity: 1;
-          transform: none;
-          pointer-events: auto;
-          z-index: auto;
-        }
-
-        .story-scene__panel {
-          gap: 14px;
-        }
-
-        .story-scene__panel,
-        .story-scene.is-before .story-scene__panel,
-        .story-scene.is-after .story-scene__panel,
-        .story-scene.is-current .story-scene__panel {
-          filter: none;
-        }
-
-        .story-scene__panel > *,
-        .story-scene.is-before .story-scene__panel > *,
-        .story-scene.is-after .story-scene__panel > *,
-        .story-scene.is-current .story-scene__panel > * {
-          opacity: 1;
-          transform: none;
-        }
-
-        .story-scene__title {
-          font-size: 30px;
+        .story-flow__visual-wrap {
+          display: none;
         }
 
         .report-card,
-        .report-pick,
         .app-profile-preview,
         .story-book {
           border-radius: 22px;
@@ -3320,6 +3598,23 @@
           padding: 20px 18px;
         }
 
+        .feature-card::after,
+        .split-card::after,
+        .info-card::after,
+        .quote-card::after,
+        .situation-showcase::after,
+        .pricing-card::after,
+        .cta-band::after,
+        .step-item::after,
+        .eyebrow-copy::after,
+        .story-flow__step-card::after,
+        .situation-group::after {
+          top: 12px;
+          right: 12px;
+          width: 74px;
+          height: 74px;
+        }
+
         .step-item {
           padding: 16px 16px;
           gap: 14px;
@@ -3343,6 +3638,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="./assets/legal-shared.css" />
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true">
@@ -3361,7 +3657,7 @@
         </a>
 
         <nav class="site-nav" aria-label="Navegación principal">
-          <a class="btn btn-primary" href="#download-panel">Descargar</a>
+          <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
         </nav>
       </div>
     </header>
@@ -3370,50 +3666,27 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
+            <span class="pill hero-pill">Para familias y conversaciones médicas</span>
             <h1>Convierte <span class="accent-word">miedos</span> en cuentos.</h1>
             <p>
-              Stories convierte informes médicos en un cuento claro, con un lenguaje fácil para el niño y unas primeras palabras que ayudarán a toda la familia.
+              Cuéntanos el contexto con tus palabras. Stories organiza lo importante, traduce el lenguaje difícil y crea un cuento adaptado para ayudarte a explicar un tratamiento, un informe clínico o una enfermedad detectada.
             </p>
 
             <div class="download-strip">
-              <a class="store-btn" href="#download-panel">
+              <span class="store-btn store-btn--soon" aria-disabled="true">
                 <span class="store-btn__icon"></span>
                 <span class="store-btn__copy">
-                  <span class="store-btn__eyebrow">Descargar en</span>
-                  <span class="store-btn__title">App Store</span>
+                  <span class="store-btn__eyebrow">App Store</span>
+                  <span class="store-btn__title">SOON</span>
                 </span>
-              </a>
-              <a class="store-btn" href="#download-panel">
+              </span>
+              <span class="store-btn store-btn--soon" aria-disabled="true">
                 <span class="store-btn__icon">▶</span>
                 <span class="store-btn__copy">
-                  <span class="store-btn__eyebrow">Disponible en</span>
-                  <span class="store-btn__title">Google Play</span>
+                  <span class="store-btn__eyebrow">Google Play</span>
+                  <span class="store-btn__title">SOON</span>
                 </span>
-              </a>
-            </div>
-
-            <div class="hero-proof">
-              <div class="hero-proof__item" data-parallax-speed="0.012">
-                <span class="hero-proof__dot"></span>
-                <div>
-                  <strong>Hecho para su edad</strong>
-                  <span>Perfil, gustos y vocabulario ajustados al momento que está viviendo.</span>
-                </div>
-              </div>
-              <div class="hero-proof__item" data-parallax-speed="0.016">
-                <span class="hero-proof__dot"></span>
-                <div>
-                  <strong>Conceptos que se quedan</strong>
-                  <span>Pasamos de palabras médicas a términos que el niño entiende y ayudan.</span>
-                </div>
-              </div>
-              <div class="hero-proof__item" data-parallax-speed="0.02">
-                <span class="hero-proof__dot"></span>
-                <div>
-                  <strong>Explicamos cómo explicar</strong>
-                  <span>Te recomendamos cómo dar noticias difíciles a tu hijo según la ciencia.</span>
-                </div>
-              </div>
+              </span>
             </div>
           </div>
 
@@ -3436,8 +3709,8 @@
                   Para Llívia
                 </span>
               </div>
-              <h3>Llívia y la foto especial por dentro</h3>
-              <span class="mini-cta">Escuchar narración →</span>
+              <h3>Llívia y la brújula del tratamiento</h3>
+              <span class="mini-cta">Escuchar cuento →</span>
             </article>
 
             <article class="stack-card stack-card--three">
@@ -3447,8 +3720,8 @@
                   Para Noa
                 </span>
               </div>
-              <h3>Noa y el mapa para el análisis de sangre</h3>
-              <span class="mini-cta">Ver qué hacer ahora →</span>
+              <h3>Noa y el mapa de las palabras difíciles</h3>
+              <span class="mini-cta">Ver guía familiar →</span>
             </article>
 
             <div class="phone-frame">
@@ -3456,9 +3729,9 @@
               <div class="phone-screen">
                 <img class="phone-screen__logo" src="./assets/stories-logo-full.svg" alt="" />
                 <div class="phone-store-list">
-                  <div class="phone-pill">Descargar en App Store</div>
-                  <div class="phone-pill" style="background: var(--neo-mint)">Disponible en Google Play</div>
-                  <div class="phone-pill" style="background: var(--neo-purple)">Leer, escuchar y seguir hablando</div>
+                  <div class="phone-pill">App Store · SOON</div>
+                  <div class="phone-pill" style="background: var(--neo-mint)">Google Play · SOON</div>
+                  <div class="phone-pill" style="background: var(--neo-purple)">Entrar en la app web</div>
                 </div>
               </div>
             </div>
@@ -3473,7 +3746,7 @@
               <span class="statement-emphasis statement-emphasis--mission" data-tooltip="Misión difícil" tabindex="0">Dar una noticia difícil</span> a tus hijos es de las <span class="statement-emphasis statement-emphasis--adventure" data-tooltip="Aventura" tabindex="0">situaciones</span> más duras que debemos <span class="statement-emphasis statement-emphasis--cross" data-tooltip="Travesar" tabindex="0">afrontar</span> como padres.
             </div>
             <div class="statement-callout" aria-label="Traducciones al lenguaje del cuento">
-              <div class="statement-callout__intro">En Stories, algunas palabras se vuelven más cercanas, más imaginables y más fáciles de explicar a un niño.</div>
+              <div class="statement-callout__intro">En Stories, las palabras difíciles se organizan, se traducen y se vuelven más cercanas para que un niño pueda imaginar lo que está pasando.</div>
               <div class="statement-callout__rail">
                 <article class="statement-callout__item statement-callout__item--mission">
                   <span class="statement-callout__term statement-callout__term--mission">Dar una noticia difícil</span>
@@ -3499,7 +3772,7 @@
       <section class="section section--compact">
         <div class="container reveal">
           <div class="situation-band">
-            <div class="situation-band__label">Situaciones médicas que ya cubre Stories</div>
+            <div class="situation-band__label">Casos reales que ya puedes explicar con Stories</div>
             <div class="situation-band__viewport">
               <div class="situation-band__rail">
                 <div class="situation-band__group">
@@ -3540,16 +3813,16 @@
                     <span>Cirugía</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #dff4ff">IV</span>
-                    <span>Suero intravenoso</span>
+                    <span class="situation-band__icon" style="background: #dff4ff">TN</span>
+                    <span>Tratamiento nuevo</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #fbe6ff">OD</span>
-                    <span>Infección de oído</span>
+                    <span class="situation-band__icon" style="background: #fbe6ff">DG</span>
+                    <span>Diagnóstico reciente</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #eef6ff">VS</span>
-                    <span>Examen de la vista</span>
+                    <span class="situation-band__icon" style="background: #eef6ff">IC</span>
+                    <span>Informe clínico</span>
                   </div>
                   <div class="situation-band__item">
                     <span class="situation-band__icon" style="background: #fff3cd">FR</span>
@@ -3564,8 +3837,8 @@
                     <span>Tomar medicamento</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #ffe9dc">IM</span>
-                    <span>Informe médico</span>
+                    <span class="situation-band__icon" style="background: #ffe9dc">OD</span>
+                    <span>Infección de oído</span>
                   </div>
                   <div class="situation-band__item situation-band__item--more">
                     <span>Y muchas más...</span>
@@ -3609,16 +3882,16 @@
                     <span>Cirugía</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #dff4ff">IV</span>
-                    <span>Suero intravenoso</span>
+                    <span class="situation-band__icon" style="background: #dff4ff">TN</span>
+                    <span>Tratamiento nuevo</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #fbe6ff">OD</span>
-                    <span>Infección de oído</span>
+                    <span class="situation-band__icon" style="background: #fbe6ff">DG</span>
+                    <span>Diagnóstico reciente</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #eef6ff">VS</span>
-                    <span>Examen de la vista</span>
+                    <span class="situation-band__icon" style="background: #eef6ff">IC</span>
+                    <span>Informe clínico</span>
                   </div>
                   <div class="situation-band__item">
                     <span class="situation-band__icon" style="background: #fff3cd">FR</span>
@@ -3633,8 +3906,8 @@
                     <span>Tomar medicamento</span>
                   </div>
                   <div class="situation-band__item">
-                    <span class="situation-band__icon" style="background: #ffe9dc">IM</span>
-                    <span>Informe médico</span>
+                    <span class="situation-band__icon" style="background: #ffe9dc">OD</span>
+                    <span>Infección de oído</span>
                   </div>
                   <div class="situation-band__item situation-band__item--more">
                     <span>Y muchas más...</span>
@@ -3657,8 +3930,8 @@
                       <span class="story-flow__step-index">1</span>
                       <span class="story-flow__step-label">Empieza por el contexto</span>
                     </div>
-                    <h3>Haz una foto a un informe médico</h3>
-                    <span class="story-flow__step-alt">o escoge una situación médica</span>
+                    <h3>Cuéntanos el caso con tus palabras</h3>
+                    <span class="story-flow__step-alt">qué ha pasado, qué os han dicho y qué te preocupa</span>
                   </div>
                 </article>
 
@@ -3677,10 +3950,10 @@
                   <div class="story-flow__step-card story-flow__step-card--purple">
                     <div class="story-flow__step-top">
                       <span class="story-flow__step-index" style="background: var(--neo-purple)">3</span>
-                      <span class="story-flow__step-label">Recibe algo utilizable</span>
+                      <span class="story-flow__step-label">Interactúa con el cuento</span>
                     </div>
-                    <h3>Creamos un cuento personalizado</h3>
-                    <span class="story-flow__step-alt">y te preparamos para explicarlo bien</span>
+                    <h3>Lee, toca y pasa páginas</h3>
+                    <span class="story-flow__step-alt">palabras tocables y diccionario</span>
                   </div>
                 </article>
               </div>
@@ -3691,35 +3964,31 @@
                 <div class="story-flow__scenes">
                   <section class="story-scene story-scene--report">
                     <div class="story-scene__panel">
-                      <span class="story-scene__eyebrow">Paso 1 · Informe o situación</span>
+                      <span class="story-scene__eyebrow">Paso 1 · Cuéntanos el contexto</span>
                       <div class="report-visual">
                         <div class="report-card">
-                          <div class="report-card__meta">
-                            <span>Informe médico</span>
-                            <span>Foto tomada</span>
+                          <div class="report-card__head">
+                            <div class="report-card__meta">
+                              <span>Tus palabras</span>
+                              <span>Sin tecnicismos</span>
+                            </div>
+                            <h4 class="report-card__title">Cuéntanos el contexto</h4>
                           </div>
-                          <h4 class="report-card__title">Resumen del informe</h4>
                           <div class="report-card__rows">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                            <span></span>
+                            <article class="report-card__prompt">
+                              <span class="report-card__prompt-label">Qué ha pasado</span>
+                              <p class="report-card__prompt-value"></p>
+                            </article>
+                            <article class="report-card__prompt">
+                              <span class="report-card__prompt-label">Qué os han dicho</span>
+                              <p class="report-card__prompt-value"></p>
+                            </article>
+                            <article class="report-card__prompt">
+                              <span class="report-card__prompt-label">Qué te preocupa ahora</span>
+                              <p class="report-card__prompt-value"></p>
+                            </article>
                           </div>
-                          <div class="report-card__tags">
-                            <span>TAC</span>
-                            <span>dolor</span>
-                            <span>contraste</span>
-                          </div>
-                        </div>
-                        <div class="report-pick">
-                          <strong>O empieza sin informe</strong>
-                          <div class="report-pick__grid">
-                            <span>Vacuna</span>
-                            <span>Radiografía</span>
-                            <span>Cirugía</span>
-                            <span>Urgencias</span>
-                          </div>
-                          <p class="story-scene__footer-note">La app también funciona desde una situación frecuente si todavía no tienes un informe a mano.</p>
+                          <div class="report-card__tags" hidden></div>
                         </div>
                       </div>
                     </div>
@@ -3792,25 +4061,25 @@
 
                   <section class="story-scene story-scene--story">
                     <div class="story-scene__panel">
-                      <span class="story-scene__eyebrow">Paso 3 de 3 · Cuento listo</span>
+                      <span class="story-scene__eyebrow">Paso 3 de 3 · Historia lista</span>
                       <div class="story-visual">
                         <div class="story-reader" data-current-page="1" data-total-pages="4">
                           <div class="story-reader__surface">
                             <article class="story-reader__page is-active" data-page="1">
                               <span class="story-page__num">1</span>
-                              <p>Aquella mañana, Inti llevaba en el bolsillo una hoja verde que usaba en las misiones importantes. Mamá le explicó que iban a entrar en una <button class="story-term story-term--mint" type="button" data-story-tooltip="TAC: una prueba que hace imágenes del cuerpo por dentro.">nave espacial</button> muy especial: no iba a despegar, sino a hacer fotos por dentro para que los mayores entendieran mejor cómo ayudarle.</p>
+                              <p>Aquella tarde, Noa guardó en el bolsillo una estrella de papel para las conversaciones importantes. Mamá le explicó que iban a empezar un <button class="story-term story-term--mint" type="button" data-story-tooltip="Tratamiento: el plan que ayuda al cuerpo durante un tiempo para encontrarse mejor.">plan de ayuda</button> para que su cuerpo tuviera más apoyo y pudiera sentirse mejor paso a paso.</p>
                             </article>
                             <article class="story-reader__page" data-page="2">
                               <span class="story-page__num">2</span>
-                              <p>La sala brillaba como si hubiera guardado un pedacito de luna. Inti se tumbó en la <button class="story-term story-term--purple" type="button" data-story-tooltip="Camilla: la superficie donde te tumbas para hacer la prueba.">pista de despegue</button>, estiró las piernas y apretó un momento su hoja verde. Mamá le contó un secreto de astronautas: si conseguía quedarse muy quieto unos instantes, la nave podría ir más rápido y las fotos saldrían mucho mejor.</p>
+                              <p>Primero hablaron de la <button class="story-term story-term--purple" type="button" data-story-tooltip="Medicina: una parte del tratamiento que acompaña al cuerpo mientras se recupera.">compañera del cuerpo</button> que le acompañaría cada día. Noa quiso saber si sería para siempre. Mamá le dijo que no: era una ayuda pensada para este momento, con horarios claros y personas pendientes de cómo iba todo.</p>
                             </article>
                             <article class="story-reader__page" data-page="3">
                               <span class="story-page__num">3</span>
-                              <p>Entonces Inti respiró despacio, dejó el cuerpo blandito y escuchó cómo la nave hacía un zumbido suave, como cuando el viento pasa por un telescopio. “Ahora está preparando tu <button class="story-term story-term--yellow" type="button" data-story-tooltip="Imagen médica: la imagen que ayuda a entender mejor lo que pasa dentro del cuerpo.">mapa de luciérnagas</button>”, susurró mamá desde cerca. Inti imaginó pequeñas luces ordenándose una a una, sabiendo que cada foto clara ayudaría a la doctora a entender mejor el camino.</p>
+                              <p>Después hicieron un mapa sencillo de lo importante: cuándo empezar, qué iba a notar y qué preguntas podían hacer. “Si alguna palabra suena difícil, la traducimos juntos”, dijo mamá. Así, el <button class="story-term story-term--yellow" type="button" data-story-tooltip="Efecto secundario: una molestia que a veces aparece mientras el cuerpo se adapta al tratamiento.">ruido pasajero</button> dejó de sonar a misterio y empezó a tener sentido.</p>
                             </article>
                             <article class="story-reader__page" data-page="4">
                               <span class="story-page__num">4</span>
-                              <p>Cuando terminó, la nave se quedó quieta y la pista volvió a salir despacio. Inti se sentó, levantó su hoja verde como si fuera la señal secreta de una misión cumplida y vio cómo la luz del pasillo la volvía casi brillante. Ya sabía qué había pasado: primero habían hecho las fotos, luego la doctora las miraría, y después podrían seguir hablando de todo con palabras más claras. Esta vez, la hoja verde no era solo una hoja: era la prueba de que había atravesado la aventura paso a paso.</p>
+                              <p>Cuando terminaron, Noa ya no sentía que le estuvieran soltando palabras enormes. Sabía que primero vendría la medicina, después observarían cómo se sentía y, si algo cambiaba, volverían a hablarlo. La estrella de papel seguía en su mano, pero ahora parecía otra cosa: la señal de que había un plan claro y una familia lista para recorrerlo junta.</p>
                             </article>
                           </div>
                           <div class="story-reader__controls">
@@ -3834,7 +4103,7 @@
           <div class="pricing-header">
             <div style="width: min(100%, 1100px);">
               <span class="pill">Planes</span>
-              <h2 style="margin-top: 18px; max-width: none;">Empieza gratis. Pasa a Premium cuando el caso necesita más contexto.</h2>
+              <h2 style="margin-top: 18px; max-width: none;">Empieza y prueba gratis. Pasa a Premium si lo necesitas.</h2>
             </div>
           </div>
 
@@ -3848,33 +4117,33 @@
                   <span class="plan-point__mark plan-point__mark--free" aria-hidden="true"></span>
                   <div>
                     <strong>3 cuentos a la semana</strong>
-                    <span>Para citas, pruebas o revisiones concretas.</span>
+                    <span></span>
                   </div>
                 </li>
                 <li>
                   <span class="plan-point__mark plan-point__mark--free" aria-hidden="true"></span>
                   <div>
                     <strong>Cuento corto</strong>
-                    <span>Directo, amable y fácil de leer cuando necesitas empezar sin dar demasiadas vueltas.</span>
+                    <span></span>
                   </div>
                 </li>
                 <li>
                   <span class="plan-point__mark plan-point__mark--free" aria-hidden="true"></span>
                   <div>
                     <strong>Diccionario y qué decir ahora</strong>
-                    <span>Para que el cuento deje palabras útiles y una forma clara de continuar.</span>
+                    <span></span>
                   </div>
                 </li>
               </ul>
 
               <div class="hero-actions" style="margin-top: 22px;">
-                <a class="btn btn-secondary" href="#download-panel">Descargar gratis</a>
+                <a class="btn btn-secondary" href="https://appstories.thechildlens.com">Entrar</a>
               </div>
             </article>
 
             <article class="pricing-card pricing-card--premium" data-parallax-speed="0.045">
               <span class="pricing-badge">Más completo</span>
-              <span class="pricing-eyebrow">Para volver de consulta</span>
+              <span class="pricing-eyebrow">Para casos con más contexto</span>
               <h3>Premium</h3>
 
               <div class="pricing-price">
@@ -3888,74 +4157,96 @@
                   <span class="plan-point__mark plan-point__mark--premium" aria-hidden="true"></span>
                   <div>
                     <strong>Cuentos ilimitados</strong>
-                    <span>Para releer, repetir y volver a esa conversación tantas veces como haga falta.</span>
+                    <span></span>
                   </div>
                 </li>
                 <li>
                   <span class="plan-point__mark plan-point__mark--premium" aria-hidden="true"></span>
                   <div>
                     <strong>Corto, medio o largo</strong>
-                    <span>Elige si necesitas una explicación rápida o una historia con más calma y más contexto.</span>
+                    <span></span>
                   </div>
                 </li>
                 <li>
                   <span class="plan-point__mark plan-point__mark--premium" aria-hidden="true"></span>
                   <div>
                     <strong>Lectura del cuento con IA y diferentes voces</strong>
-                    <span>Para escucharlo juntos, repetirlo con calma y volver a esa historia cuando el momento lo pida.</span>
+                    <span></span>
                   </div>
                 </li>
                 <li>
                   <span class="plan-point__mark plan-point__mark--premium" aria-hidden="true"></span>
                   <div>
-                    <strong>Del informe al cuento</strong>
-                    <span>Resume lo importante, crea un diccionario del propio cuento y te deja una forma mucho más humana de explicarlo.</span>
+                    <strong>Contexto guiado y lenguaje claro</strong>
+                    <span></span>
                   </div>
                 </li>
               </ul>
 
-              <p class="plan-cta-note">Si lo que más te cuesta es qué decir después de salir de consulta, este es el plan pensado para ese momento.</p>
+              <p class="plan-cta-note"></p>
 
               <div class="hero-actions" style="margin-top: 22px;">
-                <a class="btn btn-primary" href="#download-panel">Descargar y probar Premium</a>
+                <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="download-panel">
         <div class="container">
           <div class="cta-band reveal" data-parallax-speed="0.02">
             <span class="pill">Child Lens Stories</span>
-            <h2 style="margin-top: 18px;">Descarga Stories antes de la próxima conversación.</h2>
+            <h2 style="margin-top: 18px;">Entra en Stories antes de la próxima conversación.</h2>
             <p>
-              Déjala lista ahora y resuelve la parte más difícil antes de que llegue el momento: cómo empezar a explicarlo en casa.
+              Accede a la app y tenla lista para explicar un tratamiento, un diagnóstico o un informe clínico con palabras más claras y un cuento adaptado.
             </p>
 
             <div class="hero-actions" style="justify-content: center; margin-top: 24px;">
-              <a class="btn btn-primary" href="#download-panel">Descargar Stories</a>
+              <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section section--compact">
+        <div class="container">
+          <article class="site-legal-panel reveal" data-parallax-speed="0.018">
+            <div class="site-legal-panel__inner">
+              <h2 class="site-legal-panel__title">No sustituye el consejo de tu médico.</h2>
+              <p class="site-legal-panel__body">
+                Stories te ayuda a ordenar el contexto y explicarlo mejor en casa.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="footer">
       <div class="container footer__inner">
-        <small>Stories by The Child Lens</small>
-        <small>Historias claras para conversaciones médicas en familia</small>
+        <div class="footer__brand">
+          <small class="footer__brand-line">Stories by The Child Lens</small>
+          <small class="footer__tagline">Historias claras para tratamientos, diagnósticos y conversaciones médicas en familia</small>
+          <small class="footer__microcopy">La familia aporta el contexto con sus palabras. Stories ayuda a explicarlo mejor en casa; no sustituye el consejo de tu médico.</small>
+        </div>
+        <nav class="footer__legal" aria-label="Enlaces legales">
+          <a data-legal-link="privacy" href="./privacy.html">Privacidad</a>
+          <a data-legal-link="terms" href="./terms.html">Términos</a>
+          <a data-legal-link="cookies" href="./cookies.html">Cookies</a>
+        </nav>
       </div>
     </footer>
 
     <div class="floating-download">
       <div class="floating-download__copy">
-        <strong>Descarga Stories</strong>
-        <span>Tenla lista antes de la próxima cita.</span>
+        <strong>Entrar en Stories</strong>
+        <span>Abre la app para la próxima conversación difícil.</span>
       </div>
-      <a class="btn btn-primary" href="#download-panel">Stores</a>
+      <a class="btn btn-primary" href="https://appstories.thechildlens.com">Entrar</a>
     </div>
 
+    <script src="./assets/landing-copy.js"></script>
     <script>
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const siteHeader = document.querySelector(".site-header");
@@ -3975,19 +4266,51 @@
           const current = reader.querySelector("[data-story-current]");
           const total = Number(reader.dataset.totalPages || pages.length || 1);
           const terms = Array.from(reader.querySelectorAll(".story-term"));
+          const hintedTermPages = new Set();
+          const hintedPagerPages = new Set();
 
           const closeTerms = () => {
             terms.forEach((term) => term.classList.remove("is-open"));
           };
 
-          const maybeHintNext = () => {
-            if (reader.dataset.hinted === "true") return;
-            if (!next || next.disabled) return;
-            reader.dataset.hinted = "true";
-            next.classList.add("story-reader__button--hint");
+          const hintButton = (button) => {
+            if (prefersReducedMotion || !button || button.disabled) return;
+            button.classList.remove("story-reader__button--hint");
+            window.requestAnimationFrame(() => {
+              button.classList.add("story-reader__button--hint");
+            });
             window.setTimeout(() => {
-              next.classList.remove("story-reader__button--hint");
+              button.classList.remove("story-reader__button--hint");
             }, 2600);
+          };
+
+          const hintTerm = (term) => {
+            if (prefersReducedMotion || !term) return;
+            term.classList.remove("story-term--hinted");
+            window.requestAnimationFrame(() => {
+              term.classList.add("story-term--hinted");
+            });
+            window.setTimeout(() => {
+              term.classList.remove("story-term--hinted");
+            }, 1800);
+          };
+
+          const maybeHintCurrentInteractions = (pageNumber) => {
+            if (prefersReducedMotion) return;
+            if (reader.dataset.seen !== "true") return;
+
+            const activePage = pages.find((page) => Number(page.dataset.page) === pageNumber);
+            const activeTerm = activePage?.querySelector(".story-term");
+
+            if (activeTerm && !hintedTermPages.has(pageNumber)) {
+              hintedTermPages.add(pageNumber);
+              window.setTimeout(() => hintTerm(activeTerm), 200);
+            }
+
+            if (next && pageNumber < total && !hintedPagerPages.has(pageNumber)) {
+              hintedPagerPages.add(pageNumber);
+              window.setTimeout(() => hintButton(next), activeTerm ? 620 : 220);
+            }
           };
 
           const renderStoryPage = (pageNumber) => {
@@ -4002,6 +4325,7 @@
             if (current) current.textContent = String(safePage);
             if (prev) prev.disabled = safePage <= 1;
             if (next) next.disabled = safePage >= total;
+            maybeHintCurrentInteractions(safePage);
           };
 
           prev?.addEventListener("click", () => {
@@ -4032,7 +4356,8 @@
             (entries, observer) => {
               entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                  maybeHintNext();
+                  reader.dataset.seen = "true";
+                  maybeHintCurrentInteractions(Number(reader.dataset.currentPage || 1));
                   observer.disconnect();
                 }
               });
