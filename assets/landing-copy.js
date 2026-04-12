@@ -137,7 +137,7 @@
           },
           {
             label: "Interactúa con el cuento",
-            title: "Lee, toca y pasa páginas",
+            title: "Un cuento para ti y para tu hij@",
             alt: "palabras tocables y diccionario",
           },
         ],
